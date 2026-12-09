@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-driven efficiency and security with Intel Core Ultra processors</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1a1a1a;
+  }
+  img { display: block; max-width: 100%; border: 0; }
+  a { color: inherit; }
+
+  .wrapper { width: 100%; max-width: 600px; margin: 0 auto; background: #ffffff; }
+
+  /* ---------- Header / Hero ---------- */
+  .logo-bar { padding: 10px 40px 10px; background: #ffffff; }
+  .logo-bar img { width: 100px; height: 32px; }
+
+  .hero-top {
+    background: linear-gradient(to bottom, #efe0ea 0, #efe0ea 100%);
+    padding: 12px 40px 0;
+  }
+  .hero-top h1 {
+    margin: 0 0 22px;
+    font-size: 30px;
+    line-height: 32px;
+    font-weight: 700;
+    color: #111;
+  }
+  .hero-top p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: #111;
+  }
+  .rec-row {
+    display: flex;
+    align-items: flex-end;
+    /* justify-content: space-between; */
+    margin-top: 18px;
+        gap: 42px;
+        position: relative;
+    top: -31px;
+  }
+  .rec-row p { padding-bottom: 8px; }
+  .btn-purple {
+    display: inline-block;
+    background: #4b1650;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 10px 16px;
+   margin-bottom: 12px;
+    margin-left: -39px;
+  }
+  .brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 6px;
+    padding-bottom: 20px;
+  }
+  .brand-row .win img { width: 180px; height: 38px; margin-bottom: 0; }
+  .brand-row .intel { text-align: right; width: 148px; }
+  .brand-row .intel img { width: 148px; height: 52px; margin-left: auto; }
+  .brand-row .intel span {
+    display: block;
+    width: 240px;
+    margin-left: -92px;
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 13px;
+    font-weight: 700;
+    color: #4b1650;
+  }
+
+  .hero-image-wrap {
+    background: linear-gradient(to bottom, #efe0ea 0, #efe0ea 50%, #ffffff 50%, #ffffff 100%);
+    padding: 0 40px;
+  }
+  .hero-image-wrap img { width: 100%; height: auto; }
+
+  /* ---------- Intro copy ---------- */
+  .intro { padding: 36px 40px 0; }
+  .intro p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: #333;
+  }
+
+  .features { padding: 28px 40px 0; }
+  .feature { display: flex; align-items: center; margin-bottom: 18px; }
+  .feature img { width: 60px; height: 60px; flex: 0 0 60px; }
+  .feature h3 {
+    margin: 0 0 0 29px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+    color: #111;
+  }
+
+  .ai-copy { padding: 14px 46px 30px; }
+  .ai-copy p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: #444;
+  }
+
+  /* ---------- Services ---------- */
+  .services { background: #f1f1f4; padding: 40px 40px 40px; }
+  .service { display: flex; align-items: center; justify-content: space-between; }
+  .service + .service { margin-top: 40px; }
+  .service .img { width: 235px; height: 235px; flex: 0 0 235px; }
+  .service .img img { width: 235px; height: 235px; object-fit: cover; }
+  .service .text { flex: 1; }
+  .service.first .text { padding-left: 30px; }
+  .service.second .text { padding-right: 30px; }
+  .service h2 {
+    margin: 0 0 18px;
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 700;
+    color: #111;
+  }
+  .service p {
+    margin: 0 0 22px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #555;
+  }
+  .service p strong { color: #111; }
+  .service a.link {
+    font-size: 14px;
+    font-weight: 700;
+    color: #4b1650;
+    text-decoration: underline;
+  }
+  .service.first p { font-size: 14px; }
+  .service.second p { font-size: 14px; }
+
+  /* ---------- CTA band ---------- */
+  .cta { background: #4b1650; padding: 36px 40px 40px; }
+  .cta h2 {
+    margin: 0 0 30px;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .btn-white {
+    display: inline-block;
+    background: #ffffff;
+    color: #4b1650;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 14px 15px;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer { background: #e0e0e0; padding: 0 0 20px; }
+  .footnote {
+    background: #e7e7e9;
+    display: flex;
+    padding: 20px 0 8px 4px;
+    font-size: 9px;
+    line-height: 13px;
+    color: #555;
+  }
+  .footnote .n { flex: 0 0 16px; padding-left: 0; }
+  .footnote .t { flex: 1; padding-left: 0; }
+  .tagline {
+    margin: 22px 0 0;
+    padding: 0 0 0 0;
+    font-size: 25px;
+    line-height: 30px;
+    font-weight: 700;
+    color: #4b1650;
+    letter-spacing: -0.5px;
+  }
+  .footer-inner { padding: 0 0 0 0; background: #e0e0e0; }
+  .footer .pad { padding: 0 0; }
+  .links { margin: 34px 0 0; font-size: 9px; color: #444; }
+  .copyright { margin: 20px 0 0; font-size: 9px; color: #444; }
+  .legal { margin: 20px 0 0; font-size: 9px; line-height: 12px; color: #444; }
+
+  .footer { padding-bottom: 20px; }
+  .footer .box { padding: 0 0; }
+  .footer-body { background: #e0e0e0; padding: 0 0 0 0; }
+  .footer-body .wrap { padding: 0 0; }
+
+  /* footer text sits flush with the 0 margin in the original */
+  .footer .tagline, .footer .links, .footer .copyright, .footer .legal { margin-left: 0; margin-right: 0; }
+
+  @media (max-width: 480px) {
+    .logo-bar, .hero-top, .hero-image-wrap, .intro, .features, .services, .cta { padding-left: 20px; padding-right: 20px; }
+    .ai-copy { padding-left: 24px; padding-right: 24px; }
+    .rec-row, .service { flex-direction: column; align-items: flex-start; }
+    .service .img, .service .img img { width: 100%; height: auto; flex: none; }
+    .service.first .text, .service.second .text { padding: 20px 0 0; }
+    .service.second { flex-direction: column-reverse; }
+    .brand-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .brand-row .intel span { margin-left: 0; text-align: left; }
+  }
+
+  /* Heading ® */
+.sup-heading-r {
+    font-size: 12px;
+    line-height: 0;
+    vertical-align: super;
+        position: relative;
+        right: 1px;
+    top: -5px;
+}
+
+.sup-heading-r1{
+     font-size: 9px;
+    line-height: 0;
+    vertical-align: super;
+    position: relative;
+    right: 0px;
+    top: 1px;
+}
+
+.sup-heading-r2{
+      font-size: 9px;
+    line-height: 0;
+    vertical-align: super;
+    position: relative;
+    right: 0px;
+    top: 1px;
+
+}
+
+.sup-heading-r3{
+    font-size: 9px;
+    line-height: 0;
+    vertical-align: super;
+    position: relative;
+    right: 0px;
+    top: 1px;
+}
+/* Heading ™ */
+.sup-heading-tm {
+    font-size: 12px;
+    line-height: 0;
+    vertical-align: super;
+}
+
+/* Hero paragraph ® */
+.sup-hero-r {
+    font-size: 8px;
+    line-height: 0;
+    vertical-align: super;
+}
+
+/* Hero paragraph vPro ® */
+.sup-vpro-r {
+    font-size: 9px;
+    line-height: 0;
+    vertical-align: super;
+}
+
+/* Intro paragraph ¹ */
+.sup-intro {
+    font-size: 9px;
+    line-height: 0;
+    vertical-align: super;
+}
+
+/* AI copy first ® */
+.sup-ai-first {
+    font-size: 9px;
+    line-height: 0;
+    vertical-align: super;
+}
+
+/* AI copy second ® */
+.sup-ai-second {
+    font-size: 10px;
+    line-height: 0;
+    vertical-align: super;
+}
+
+/* =========================================================
+   ADDED: EXTRA RESPONSIVE RULES (nothing above was changed)
+   ========================================================= */
+
+html, body { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+
+/* Keep images from distorting when they scale */
+.brand-row .win img { max-width: 100%; height: auto; }
+.brand-row .intel img { max-width: 100%; }
+
+/* Small tablets / large phones: stack the service blocks earlier */
+@media (max-width: 560px) {
+  .logo-bar, .hero-top, .hero-image-wrap, .intro, .features, .services, .cta { padding-left: 20px; padding-right: 20px; }
+  .ai-copy { padding-left: 24px; padding-right: 24px; }
+
+  .hero-top h1 { font-size: 26px; line-height: 30px; }
+
+  /* Hero row: button no longer pulled out with a negative margin */
+  .rec-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .rec-row p { padding-bottom: 0; }
+  .btn-purple { margin-left: 0; margin-bottom: 12px; }
+
+  /* Brand row: stack and remove fixed/negative widths */
+  .brand-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .brand-row .win img { width: 160px; height: auto; }
+  .brand-row .intel { text-align: left; width: 100%; }
+  .brand-row .intel img { margin-left: 0; width: 148px; height: auto; }
+  .brand-row .intel span { width: 100%; max-width: 260px; margin-left: 0; text-align: left; }
+
+  /* Services stack with image on top */
+  .service { flex-direction: column; align-items: flex-start; }
+  .service .img { width: 100%; height: auto; flex: none; }
+  .service .img img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .service.first .text, .service.second .text { padding: 20px 0 0; }
+  .service.second { flex-direction: column-reverse; }
+
+  .feature h3 { margin-left: 18px; font-size: 15px; line-height: 22px; }
+  .intro p, .ai-copy p { font-size: 15px; line-height: 23px; }
+  .cta h2 { font-size: 17px; }
+  .tagline { font-size: 22px; line-height: 27px; }
+  .footnote { padding-right: 4px; }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .logo-bar, .hero-top, .hero-image-wrap, .intro, .features, .services, .cta { padding-left: 16px; padding-right: 16px; }
+  .ai-copy { padding-left: 20px; padding-right: 20px; }
+  .hero-top h1 { font-size: 23px; line-height: 27px; }
+  .feature img { width: 48px; height: 48px; flex: 0 0 48px; }
+  .btn-white { font-size: 15px; padding: 12px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Logo -->
+  <div class="logo-bar">
+    <img src="Images/lenovo-logo.png" alt="Lenovo" width="100" height="32">
+  </div>
+
+  <!-- Hero top -->
+  <div class="hero-top">
+    <h1>AI-driven efficiency and security with Intel<sup class="sup-heading-r">®</sup>Core<sup class="sup-heading-tm">™</sup> Ultra processors</h1>
+
+    <p>Learn how you can migrate to Windows 11 seamlessly and unlock its benefits fast with Lenovo as your technology partner and unlock the power of AI with Intel<sup class="sup-heading-r1">®</sup> Core™ Ultra processor and Intel vPro<sup class="sup-heading-r2">®</sup>.</p>
+
+    <div class="rec-row">
+      <p>Lenovo recommends Windows 11 Pro for Business.</p>
+      <a class="btn-purple" href="lp.html">Download Free Guide</a>
+    </div>
+
+    <div class="brand-row">
+      <div class="win"><img src="Images/windows 11.png" alt="Windows 11"></div>
+      <div class="intel">
+        <img src="Images/intel-badge.png" alt="Intel Core Ultra 9 / Intel vPro">
+        <span>Intel<sup class="sup-heading-r3">®</sup> Core™ Ultra processor and<br>Intel vPro<sup class="sup-heading-r3">®</sup> – AI PCs built for business</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero illustration -->
+  <div class="hero-image-wrap">
+    <img src="Images/hero.png" alt="Person working at a desk with a laptop">
+  </div>
+
+  <!-- Intro -->
+  <div class="intro">
+    <p>Research has shown that there is a 20% increase in productivity for security and IT teams when they upgrade to devices on Windows 11 OS<sup>1</sup>. Lenovo devices powered by Windows 11 Pro provide organizations with AI-enhanced performance, all-round security, and a better user experience.</p>
+  </div>
+
+  <!-- Feature rows -->
+  <div class="features">
+    <div class="feature">
+      <img src="Images/icon-shield.png" alt="">
+      <h3>Windows 11 is the most secure version of Windows yet</h3>
+    </div>
+    <div class="feature">
+      <img src="Images/icon-performance.png" alt="">
+      <h3>Lenovo performance innovations elevate user-focused features on Windows 11</h3>
+    </div>
+  </div>
+
+  <!-- AI copy -->
+  <div class="ai-copy">
+    <p>Also you can give your business a boost with AI PCs from Intel<sup class="sup-heading-r3">®</sup>. As workloads continue to get more and more complex with AI use cases, users will see productivity slow down if their PC hardware cannot keep up. The AI PC represents a new generation of personal computers with dedicated AI acceleration capabilities built into the hardware. Intel<sup class="sup-heading-r3">®</sup> Core Ultra processors are optimized across three compute engines, the CPU, GPU, and NPU, to run the next wave of advanced AI workloads.</p>
+  </div>
+
+  <!-- Services -->
+  <div class="services">
+    <div class="service first">
+      <div class="img"><img src="Images/photo-daas.png" alt="Colleagues collaborating at a laptop"></div>
+      <div class="text">
+        <h2>IT management made simple</h2>
+        <p>Free up your IT teams with <strong>Lenovo TruScale Device as a Service (DaaS)</strong> that takes care of everything from provisioning and deployment through end-of-life reclamation. For one, predictable monthly fee.</p>
+        <a class="link" href="lp.html">Boost IT productivity</a>
+      </div>
+    </div>
+
+    <div class="service second">
+      <div class="text">
+        <h2>Lenovo Assessment Service</h2>
+        <p>Lenovo is your ideal Windows 11 upgrade partner, ensuring your device deployments and updates are secure and simple. Our certified global expertise in Microsoft technologies gives you the confidence to meet the challenges you face today, tomorrow, and beyond.</p>
+        <a class="link" href="lp.html">Book assessment now</a>
+      </div>
+      <div class="img"><img src="Images/photo-assessment.png" alt="Man in a purple sweater in a meeting"></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>We can free up your IT team and deliver a smooth transition to Windows 11</h2>
+    <a class="btn-white" href="lp.html">Discover more</a>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footnote">
+      <div class="n">1.</div>
+      <div class="t">Commissioned study delivered by Forrester Consulting, "The Total Economic Impact™ of Windows 11 Pro Devices," December 2022. Note, quantified benefits reflect results over three years combined into a single composite organization that generates $1 billion in annual revenue, has 2,000 employees, refreshes hardware on a four-year cycle, and migrates the entirety of its workforce to Windows 11 devices</div>
+    </div>
+
+    <div style="padding: 0 0 0 0;">
+      <p class="tagline">Smarter technology for all</p>
+      <p class="links"> <a href="https://www.lenovo.com/in/en/privacy/">Privacy Policy</a></p>
+      <p class="copyright">© 2026, Lenovo Group Limited.&nbsp; All rights reserved</p>
+      <p class="legal">All offers subject to availability. Lenovo reserves the right to alter product offerings, prices, specifications or availability at any time without notice. Models pictured are for illustration purpose only. Lenovo is not responsible for typographic or photographic errors. Information advertised has no contractual effect. Lenovo, include other Lenovo marks referenced – ThinkPad, ThinkCentre, ThinkStation, ThinkVantage, and ThinkVision are trademarks of Lenovo. Microsoft, Windows and Vista are registered trademarks of Microsoft Corporation. All other trademarks are the property of their respective owners.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

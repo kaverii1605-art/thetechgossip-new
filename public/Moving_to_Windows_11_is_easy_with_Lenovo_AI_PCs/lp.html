@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving to Windows 11 is easy with Lenovo AI PCs | Lenovo</title>
+<meta name="description" content="Find out how Lenovo can help you deliver an improved user experience and unlock the power of AI with Intel Core Ultra processor and Intel vPro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#4b1650;--navy-dark:#2a0b2d;--accent:#e2231a;--ink:#2b2230;--muted:#6b6270;--pale:#f6eef4;--line:#e8dde6;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;-webkit-text-size-adjust:100%}
+a{text-decoration:none}
+img{display:block;max-width:100%;border:0}
+.wrap{width:min(1204px,calc(100% - 48px));margin:auto}
+
+/* HEADER */
+.site-header{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:5}
+.site-header .head{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px;width:100%;padding:8px 24px}
+.site-header .company-logo{display:block;height:40px;width:auto}
+.site-header .windows-logo{display:block;height:74px;width:auto;flex:none;margin:-17px 0}
+.site-header .intel-section{display:flex;flex-direction:row;align-items:center;gap:8px;text-align:left;flex:none}
+.site-header .intel-logo{display:block;height:40px;width:auto}
+.site-header .intel-section span{display:block;margin:0;font-size:9px;line-height:11px;font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--navy);color:#fff;padding:14px 23px;border-radius:3px;font-size:14px;font-weight:700;cursor:pointer;transition:all .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.light{background:#fff;color:var(--navy)}
+.btn.light:hover{background:var(--pale)}
+
+/* HERO: light gradient + text on the left, full-bleed photo on the right */
+.hero{position:relative;overflow:hidden;color:#2a0b2d;background:radial-gradient(circle at 70% 60%,#ddbddb 0%,#c48fbf 58%,#9a92c3 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:520px}
+.hero-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:60px 50px 60px max(24px,calc((100vw - 1204px)/2))}
+.eyebrow{display:inline-block;color:#4b1650;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;border-left:3px solid var(--accent);padding-left:12px}
+.hero h1{font-family:'Montserrat',Arial,Helvetica,sans-serif;font-size:50px;line-height:1.2;letter-spacing:-1px;font-weight:700;color:#2a0b2d;margin:22px 0 22px}
+.hero h1 .hl{background:var(--accent);color:#fff;padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero p{max-width:520px;font-size:17px;line-height:1.75;color:#2a0b2d;margin:0 0 30px}
+.hero sup{font-size:11px;line-height:0;vertical-align:super}
+.hero-media{position:relative;min-height:320px}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+
+/* INTRO */
+.intro{max-width:900px;padding:35px 0 30px}
+.intro p{color:var(--muted);font-size:18px;line-height:1.85;margin:0}
+.intro p+p{margin-top:22px}
+
+/* FEATURE CARDS */
+.process{background:var(--pale);padding:45px 0}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.steps article{position:relative;display:flex;align-items:center;gap:24px;background:#fff;padding:30px 28px;border:1px solid var(--line);border-radius:5px;overflow:hidden;transition:all .3s ease}
+.steps article::after{content:"";position:absolute;left:0;bottom:0;width:0;height:3px;background:var(--navy);transition:width .3s ease}
+.steps article:hover{transform:translateY(-7px);box-shadow:0 14px 30px rgba(75,22,80,.1)}
+.steps article:hover::after{width:100%}
+.steps img{width:60px;height:60px;flex:0 0 60px}
+.steps h3{color:var(--navy);font-size:18px;line-height:1.45;margin:0}
+
+/* SOLUTIONS (split bands: text left, big image right) */
+.solutions{padding:0}
+.split{background:#f3e1ee;padding:50px 0}
+.split:nth-child(even){background:#fff}
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split sup{font-size:10px;line-height:0;vertical-align:super}
+.split-media{display:flex;justify-content:flex-end}
+.split:nth-child(even) .split-media{order:-1;justify-content:flex-start}
+.split h2{font-family:'Montserrat',Arial,Helvetica,sans-serif;color:#25000f;font-size:30px;line-height:1.2;letter-spacing:-.6px;font-weight:700;margin:0 0 14px}
+.split p{color:#25000f;font-size:15px;line-height:1.75;margin:0 0 20px}
+.split .link{display:inline-flex;align-items:center;gap:10px;background:#25000f;color:#fff;padding:12px 24px;font-size:14px;font-weight:700;text-decoration:none;transition:all .25s ease}
+.split .link::after{content:"\203A";font-size:22px;line-height:1;margin-top:-3px}
+.split .link:hover{transform:translateY(-2px)}
+.split-media img{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:0;border:0}
+
+/* AI PARAGRAPH */
+.ai-section{padding:35px 0 50px}
+.ai-copy{max-width:1000px;margin:0 auto;text-align:center}
+.ai-copy p{color:var(--muted);font-size:16px;line-height:1.85;margin:0}
+.ai-copy sup{font-size:10px;line-height:0;vertical-align:super}
+
+/* ENQUIRY */
+.enquiry{position:relative;overflow:hidden;color:#fff;padding:60px 0;background:radial-gradient(circle at 8% 100%,rgba(226,35,26,.16),transparent 30%),linear-gradient(120deg,#2a0b2d,#4b1650)}
+.enquiry .wrap{position:relative}
+.grid{display:grid;grid-template-columns:1fr 1.05fr;gap:65px;align-items:start}
+.enquiry-info{padding-top:8px}
+.enquiry h2{color:#fff;font-size:clamp(28px,3vw,37px);line-height:1.2;letter-spacing:-.6px;margin:0 0 32px}
+
+/* FORM */
+.form{position:relative;background:#d0bdbd;border-radius:11px;padding:23px 21px 20px;z-index:2}
+.form h3{color:var(--navy);font-size:24px;margin:0 0 8px}
+.form>p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 25px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 17px;margin-bottom:23px}
+.track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;margin-top:25px}
+.field{min-width:0}
+label{display:block;color:#3a2b3d;font-size:12px;font-weight:700;line-height:1.5;margin-bottom:7px}
+.required{color:var(--accent)}
+.form input:not([type="checkbox"]),.form select{display:block;width:100%;min-height:45px;padding:11px 13px;border:1px solid #d5dde4;border-radius:3px;background:#fff;color:var(--ink);font-family:inherit;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.form input:focus,.form select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(226,35,26,.1)}
+.consent{display:flex;align-items:flex-start;gap:10px;margin-top:25px;color:#3a2b3d;font-size:12px;font-weight:400;line-height:1.6;cursor:pointer}
+.consent input[type="checkbox"]{width:16px;min-width:16px;height:16px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+.consent span{flex:1}
+.form-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:22px}
+.submit{min-width:160px;min-height:48px;padding:13px 25px;background:var(--navy);color:#fff;border:none;border-radius:3px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:all .25s ease}
+.submit:hover{transform:translateY(-2px)}
+.required-note{color:#5b4a5d;font-size:11px}
+
+.success-message{display:none;text-align:center;padding:55px 20px;min-height:350px;align-items:center;justify-content:center;flex-direction:column}
+.success-message .success-tick{width:75px;height:75px;background:#28a745;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:20px}
+.success-message h3{color:#28a745;font-size:27px;margin:0}
+.success-message p{color:#1c061e;margin-top:12px}
+
+/* FOOTER */
+footer{background:#1c061e;color:#dccfdd;font-size:12px;padding-top:40px}
+.footnote{display:flex;gap:8px;padding:0 0 8px;font-size:11px;line-height:1.6;color:#bfaec0}
+.footnote .n{flex:0 0 16px}
+.footnote+.tagline{margin-top:22px}
+.tagline{margin:0;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.5px;color:#fff}
+.links{margin:24px 0 0;font-size:12px}
+.links a{text-decoration:underline;color:#dccfdd}
+.copyright{margin:16px 0 0;font-size:12px}
+.legal{margin:16px 0 0;padding-bottom:30px;font-size:11px;line-height:1.7;color:#bfaec0}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.hero h1{font-size:40px}}
+@media(max-width:900px){
+.steps{grid-template-columns:1fr}
+.split-grid{grid-template-columns:1fr;gap:30px}
+.split:nth-child(even) .split-media{order:0}
+.split h2{font-size:26px}
+.grid{grid-template-columns:1fr;gap:35px}
+.site-header .head{gap:10px 20px}
+.site-header .windows-logo{height:60px;margin:-10px 0}
+/* hero stacks: text first, image below */
+.hero-grid{grid-template-columns:1fr;min-height:0}
+.hero-in{padding:45px 24px}
+.hero-media{height:320px}
+}
+@media(max-width:760px){
+.wrap{width:min(100% - 36px,600px)}
+.hero p{font-size:16px}
+.intro{padding:40px 0 30px}
+.split{padding:30px 0}
+.enquiry{padding:65px 0}
+.form{padding:27px}
+.process{padding:50px 0}
+}
+@media(max-width:640px){
+.site-header .head{padding:8px 16px;gap:8px 14px}
+.site-header .company-logo,.site-header .intel-logo{height:28px}
+.site-header .windows-logo{height:44px;margin:-8px 0}
+.form input:not([type="checkbox"]),.form select{font-size:16px}
+.steps article{padding:22px 20px;gap:18px}
+.steps h3{font-size:16px}
+.tagline{font-size:22px}
+}
+@media(max-width:520px){
+.hero .btn{width:100%}
+.form-grid,.track{grid-template-columns:1fr;gap:16px}
+.form-footer{align-items:flex-start;flex-direction:column}
+.submit{width:100%}
+}
+@media(max-width:480px){
+.wrap{width:min(100% - 32px,600px)}
+.hero-in{padding:36px 16px 32px}
+.hero-media{height:260px}
+.hero h1{font-size:32px;letter-spacing:-.8px;margin:20px 0 16px}
+.hero p{font-size:15px;line-height:1.65;margin-bottom:24px}
+.intro{padding:30px 0 24px}
+.intro p{font-size:16px;line-height:1.7}
+.intro p+p{margin-top:16px}
+.process{padding:36px 0}
+.split{padding:26px 0}
+.split h2{font-size:22px}
+.split p{font-size:15px;line-height:1.7;margin-bottom:18px}
+.split .link{width:100%;justify-content:center}
+.ai-section{padding:24px 0 36px}
+.ai-copy{text-align:left}
+.ai-copy p{line-height:1.7}
+.enquiry{padding:44px 0}
+.enquiry .btn{width:100%}
+.form{padding:20px 16px}
+.form h3{font-size:21px}
+footer{padding-top:32px}
+}
+@media(max-width:360px){
+.hero h1{font-size:28px}
+.steps img{width:48px;height:48px;flex-basis:48px}
+.site-header .head{padding:8px 12px}
+}
+@media(hover:none){
+.btn:hover,.submit:hover,.steps article:hover{transform:none;box-shadow:none}
+.steps article:hover::after{width:0}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="head">
+    <img src="images/lenovo-logo.png" alt="Lenovo" class="company-logo" width="187" height="60">
+    <img src="images/windows 11.png" alt="Windows 11" class="windows-logo" width="284" height="59">
+    <div class="intel-section">
+      <img src="images/intel-badges.png" alt="Intel Core Ultra 9 / Intel vPro" class="intel-logo" width="169" height="58">
+      <span>Intel<sup class="registeredmark">®</sup> Core™ Ultra processor and <br>Intel vPro<sup class="registeredmark">®</sup> – AI PCs built for business</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO: content left, banner image right -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-in">
+        <div class="eyebrow">Lenovo recommends Windows 11 Pro for Business.</div>
+        <h1>Moving to Windows 11 is easy <span class="hl">with Lenovo AI PCs</span></h1>
+        <p>Find out how Lenovo can help you deliver an improved user experience for more productive and secure work. And also check how Lenovo supports you unlock the power of AI with Intel<sup>®</sup> Core™ Ultra processor and Intel vPro<sup>®</sup>.</p>
+        <a class="btn" href="#enquiryForm">Download Free Guide</a>
+      </div>
+      <div class="hero-media">
+        <img src="images/hero.png" alt="Colleagues presenting and collaborating around a table">
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="wrap intro">
+    <p>With Windows 10 support deadline in October 2025, upgrade to Windows 11 today so you don’t miss out on critical security updates. Upgrading with Lenovo means you get a seamless, one-stop experience and the ability to take advantage of Windows 11’s AI-powered productivity and security features fast:</p>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="process">
+    <div class="wrap">
+      <div class="steps">
+        <article>
+          <img src="images/icon1.png" alt="">
+          <h3>Easy access to a wide range of powerful Windows 11 devices with Lenovo TruScale Device as a Service</h3>
+        </article>
+        <article>
+          <img src="images/icon2.png" alt="">
+          <h3>Worry-free, end-to-end lifecycle device management with flexible payment options</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <div class="solutions" id="solutions">
+    <section class="split">
+      <div class="wrap split-grid">
+      <div class="split-content">
+        <h2>Secure your digital workplace effortlessly</h2>
+        <p>Did you know that businesses that moved to Windows 11 experienced a 58% drop in cybersecurity incidents?<sup>1</sup> Learn how Windows 11’s powerful protection can help strengthen your security posture against tomorrow’s threats.</p>
+        <a class="link" href="#enquiryForm">Stay protected</a>
+      </div>
+      <div class="split-media">
+        <img src="images/photo-secure.png" alt="Woman working at a computer">
+      </div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="wrap split-grid">
+      <div class="split-content">
+        <h2>Lenovo Assessment Service</h2>
+        <p>With Lenovo, you gain a trusted partner, with years of expertise and experience, through every step of your Windows 11 migration. We start by helping you establish the scope and scale of your migration through a comprehensive assessment.</p>
+        <a class="link" href="#enquiryForm">Book assessment now</a>
+      </div>
+      <div class="split-media">
+        <img src="images/photo-assessment.png" alt="Colleagues in a meeting">
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- AI PARAGRAPH -->
+  <section class="ai-section">
+    <div class="wrap ai-copy">
+      <p>Also you can give your business a boost with AI PCs from Intel<sup>®</sup>. As workloads continue to get more and more complex with AI use cases, users will see productivity slow down if their PC hardware cannot keep up. The AI PC represents a new generation of personal computers with dedicated AI acceleration capabilities built into the hardware. Intel<sup>®</sup> Core Ultra processors are optimized across three compute engines, the CPU, GPU, and NPU, to run the next wave of advanced AI workloads.</p>
+    </div>
+  </section>
+
+  <!-- CTA + FORM -->
+  <section class="enquiry" id="enquiry">
+    <div class="wrap grid">
+
+      <div class="enquiry-info">
+        <h2>Reduce risk while boosting employee experience and productivity when you migrate to Windows 11 today</h2>
+        <a class="btn light" href="#enquiryForm">Discover more</a>
+      </div>
+
+      <div class="form">
+        <h3>Let's talk about your move</h3>
+        <p>Complete the form and our team will get in touch.</p>
+
+        <form id="enquiryForm">
+          <div class="form-grid">
+            <div class="field"><label for="firstName">First Name <span class="required">*</span></label><input id="firstName" name="firstName" autocomplete="given-name" required></div>
+            <div class="field"><label for="lastName">Last Name <span class="required">*</span></label><input id="lastName" name="lastName" autocomplete="family-name" required></div>
+            <div class="field"><label for="jobTitle">Job Title <span class="required">*</span></label><input id="jobTitle" name="jobTitle" autocomplete="organization-title" required></div>
+            <div class="field"><label for="company">Company Name <span class="required">*</span></label><input id="company" name="company" autocomplete="organization" required></div>
+            <div class="field"><label for="phone">Phone Number <span class="required">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+            <div class="field"><label for="email">Email <span class="required">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+
+          <div id="factoryQuestions" class="track">
+            <div class="field">
+              <label for="factoryBudget">1. Where is your organisation in its Windows 11 migration? <span class="required">*</span></label>
+              <select id="factoryBudget" name="factoryBudget" required>
+                <option value="">Select...</option>
+                <option>Not yet started</option>
+                <option>Planning / evaluating options</option>
+                <option>Migration in progress</option>
+                <option>Largely completed, looking at the next device refresh</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="factoryAuthority">2. When are you planning to deploy or refresh devices? <span class="required">*</span></label>
+              <select id="factoryAuthority" name="factoryAuthority" required>
+                <option value="">Select...</option>
+                <option>Immediate</option>
+                <option>0-3 months</option>
+                <option>3-6 months</option>
+                <option>6+ months</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about my enquiry and understand that my information will be handled in accordance with the Privacy Policy.</span></label>
+
+          <div class="form-footer">
+            <button class="submit" type="submit">Submit</button>
+            <span class="required-note">* Mandatory field</span>
+          </div>
+        </form>
+
+        <div class="success-message" id="successMessage">
+          <div class="success-tick">✓</div>
+          <h3>Thank You!</h3>
+          <p>Your form has been submitted successfully. We appreciate your interest. Our team will get in touch with you soon.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footnote">
+      <div class="n">1.</div>
+      <div class="t">Windows 11 results are in comparison with Windows 10 devices. Techaisle, “Windows 11 Survey Report,” February 2022</div>
+    </div>
+
+    <p class="tagline">Smarter technology for all</p>
+    <p class="links"><a href="https://www.lenovo.com/in/en/privacy/">Privacy Policy</a></p>
+    <p class="copyright">© 2026, Lenovo Group Limited.&nbsp; All rights reserved</p>
+    <p class="legal">All offers subject to availability. Lenovo reserves the right to alter product offerings, prices, specifications or availability at any time without notice. Models pictured are for illustration purpose only. Lenovo is not responsible for typographic or photographic errors. Information advertised has no contractual effect. Lenovo, include other Lenovo marks referenced – ThinkPad, ThinkCentre, ThinkStation, ThinkVantage, and ThinkVision are trademarks of Lenovo. Microsoft, Windows and Vista are registered trademarks of Microsoft Corporation. All other trademarks are the property of their respective owners.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById("enquiryForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  if (!this.checkValidity()) {
+    this.reportValidity();
+    return;
+  }
+
+  // Download the whitepaper PDF
+  const pdfLink = document.createElement("a");
+  // pdfLink.href = "pdf/dummy.pdf";
+  // pdfLink.download = "dummy.pdf";
+  document.body.appendChild(pdfLink);
+  pdfLink.click();
+  pdfLink.remove();
+
+  // Hide the form
+  document.querySelector(".form h3").style.display = "none";
+  document.querySelector(".form > p").style.display = "none";
+  this.style.display = "none";
+  document.getElementById("successMessage").style.display = "flex";
+});
+</script>
+
+</body>
+</html>

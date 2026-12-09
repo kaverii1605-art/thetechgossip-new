@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="https://www.bigmarker.com/favicon.ico">
+<title>Exterro - Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #f26f38;
+    --orange-dark: #d85a26;
+    --blue: #0d9cf5;
+    --ink: #111;
+    --muted: #666;
+    --teal: #14b1b9;
+    --pad: clamp(14px, 2.2vw, 40px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Lato", "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; }
+
+  /* ---------- Hero / header ---------- */
+ .hero {
+    background: linear-gradient(115deg, #5b0044 0%, #2c0a22 30%, #0c0006 60%, #000 100%);
+    max-width: 800px;
+    width: calc(100% - 44px);
+    margin: 0 auto;
+    padding: 0 30px 50px;
+    border-radius: 0 0 clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px);
+    position: relative;
+    overflow: hidden;
+}
+  .hero::before, .hero::after {
+    content: ""; position: absolute; top: 0; height: 100%;
+    background: rgba(255,255,255,.04);
+    transform: skewX(-30deg);
+    pointer-events: none;
+  }
+  .hero::before { left: 38%; width: 18%; }
+  .hero::after  { left: 72%; width: 14%; }
+.hero-inner {
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+  .topbar {
+    background: #fff;
+    border-radius: 0 0 16px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+    padding: 16px 24px;
+  }
+  .logo {
+    font-size: clamp(32px, 2.6vw + 12px, 54px);
+    font-weight: 400; letter-spacing: -1px;
+    color: #2b2b2b; line-height: 1; text-decoration: none; white-space: nowrap;
+  }
+  .logo span { color: var(--orange); }
+  .logo sup { font-size: .17em; vertical-align: top; position: relative; top: .5em; }
+
+  .btn {
+    background: #F26C38;
+    padding: 14px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: none;
+    text-decoration: none;
+    transition: background .15s;
+  }
+  .btn:hover { background: var(--orange-dark); }
+  .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  /* ---------- Main content ---------- */
+  .wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 50px 30px 100px;
+  }
+  .content { max-width: 900px; }
+
+  .kicker { font-weight: 700; font-size: 13px; text-transform: uppercase; margin: 0 0 10px; }
+  h1 {
+    font-size: 45px; line-height: 1.1; font-weight: 900;
+    padding-bottom: 16px; letter-spacing: -.02em;
+    overflow-wrap: break-word; hyphens: auto;
+    margin: 0;
+  }
+  h2 { font-size: 20px; font-weight: 800; padding: 0 0 24px; margin: 0; color: #000; }
+
+  .about p, .about li { font-size: 16px; line-height: 1.375em; font-weight: 400; margin: 0 0 1em; max-width: 62ch; }
+  .about ul { list-style: none; padding: 0; margin: 0 0 1em; }
+
+  .presenters { margin-top: clamp(24px, 3vw, 40px); }
+  .presenter { display: flex; gap: clamp(16px, 2.5vw, 36px); align-items: flex-start; margin-bottom: clamp(18px, 2vw, 30px); }
+  .avatar {
+    flex: 0 0 80px; width: 80px; height: 80px;
+    display: grid; place-items: center;
+    color: #fff; font-size: 24px;
+    background: var(--teal);
+    overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .presenter > div:last-child { min-width: 0; }
+  .presenter h3 { font-size: 20px; font-weight: 900; margin: 0 0 6px; }
+  .presenter p { font-size: clamp(15px, .6vw + 11px, 24px); font-weight: 700; margin: 0; }
+
+  /* ---------- Register Now call-to-action ---------- */
+  .cta { text-align: center; margin-top: clamp(32px, 4vw, 56px); }
+  .btn-lg { display: inline-block; padding: 16px 44px; font-size: 18px; }
+
+  /* ---------- Footer ---------- */
+footer {
+    max-width: 800px;
+    width: calc(100% - 44px);
+    margin: 0 auto;
+    padding: 40px 30px 30px;
+    color: var(--muted);
+    font-size: 16px;
+}  .powered {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 40px;
+    font-weight: 700; color: #333; font-size: 17px;
+  }
+  .powered i {
+    width: 24px; height: 24px; border-radius: 5px; background: var(--blue);
+    color: #fff; font-style: normal; display: grid; place-items: center; font-size: 15px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (min-width: 1900px) {
+    html { font-size: 112.5%; }
+    .wrap { max-width: 1760px; }
+    .hero-inner { max-width: 2000px; }
+  }
+  @media (max-width: 768px) {
+    h1 { font-size: 36px; }
+    .hero { margin: 0 12px; padding: 0 14px 30px; }
+    .wrap { padding: 36px 18px 60px; }
+  }
+  @media (max-width: 640px) {
+    .topbar { border-radius: 0 0 12px 12px; padding: 12px 16px; }
+  }
+  @media (max-width: 580px) {
+    .presenter { gap: 16px; }
+    .btn-lg { display: block; width: 100%; padding: 16px 20px; }
+  }
+  @media (max-width: 380px) {
+    h1 { font-size: 30px; }
+    .logo { font-size: 30px; }
+    .btn { padding: 12px 14px; }
+    .btn-lg { padding: 16px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+
+  .logo img {
+    width: 140px;
+    height: auto;
+    display: block;
+  }
+
+  .powered img {
+    width: 150px;
+    height: auto;
+    display: block;
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="topbar">
+      <a class="logo" href="#" aria-label="Exterro">
+        <img src="https://d5ln38p3754yc.cloudfront.net/template_image/832a1eba0f4d68b8ece4b0ef85c6190c1144e375/original/1712819642-ddc472261572b749.svg?1712819642" alt="Exterro">
+      </a>
+      <a class="btn" href="/lp.html">Register</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="content">
+    <p class="kicker">On Demand Webinar</p>
+    <h1>See Exterro ARMOURop in Action: Days of Evidence Screening Reduced to Hours</h1>
+
+    <div class="about">
+      <h2>About this Webinar</h2>
+      <p>Digital evidence can contain thousands of images, videos, messages, artifacts, and other items requiring review. The challenge is reaching potentially relevant material without consuming days or weeks of examiner time.</p>
+      <p>In this live demonstration, Dan Gugliotta will show how ARMOURop helps investigators screen large evidence sets using AI-powered media analysis, known-hash comparison, transcription, facial detection, communications review, protected-content detection, and artifact analysis.</p>
+      <p>Attendees will see how ARMOURop can help investigators:</p>
+      <ul>
+        <li>- Start with what the case needs to establish and coordinate the appropriate forensic workflow.</li>
+        <li>- Surface, connect, and organize relevant findings across multiple evidence sources.</li>
+        <li>- Reduce repetitive effort while maintaining examiner oversight, chain of custody, and control of the evidence.</li>
+      </ul>
+      <p>Join us to see ARMOURop in action and learn how your team can reach relevant findings faster, make better use of limited investigative resources, and close more cases.</p>
+    </div>
+
+    <div class="presenters">
+      <h2>Presenters</h2>
+
+      <div class="presenter">
+        <div class="avatar"><img src="Images/e.jpg" alt="Exterro Marketing"></div>
+        <div><h3>Exterro Marketing</h3></div>
+      </div>
+
+      <div class="presenter">
+        <div class="avatar"><img src="Images/Daniel-Gugliotta.jpg" alt="Daniel Gugliotta"></div>
+        <div>
+          <h3>Daniel Gugliotta</h3>
+          <p>Solutions Engineer, Digital Forensics - Exterro</p>
+        </div>
+      </div>
+
+      <div class="presenter">
+        <div class="avatar"><img src="Images/Robert-Bond.jpg" alt="Robert Bond"></div>
+        <div>
+          <h3>Robert Bond</h3>
+          <p>Product Marketing Manager, DFIR - Exterro</p>
+        </div>
+      </div>
+
+      <div class="presenter">
+        <div class="avatar"><img src="Images/Naveen-Mithran.jpg" alt="Naveen Mithran"></div>
+        <div>
+          <h3>Naveen Mithran</h3>
+          <p>Associate Product Manager, Exterro</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn-lg" href="/lp.html">Register Now</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© 2024 Exterro. All rights reserved.</div>
+  <div class="powered">
+    <img 
+        src="https://d5spd9ylw8dyc.cloudfront.net/assets/conference_icons/powered-by-bigmarker-light-bce41a778740a1c9feed4a170134f93b.svg" 
+        alt="Powered by BigMarker"
+    >
+</div>
+</footer>
+
+</body>
+</html>

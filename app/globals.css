@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #14243a;
+  --brand: #087bc1;
+  --brand-dark: #07558b;
+  --brand-light: #e5f3fc;
+}
+
+* { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; }
+a { text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+img { max-width: 100%; }
+
+/* Shared editorial site styling */
+.news-image { transition: transform 600ms cubic-bezier(.2,.7,.2,1); }
+.news-card:hover .news-image { transform: scale(1.05); }
+.news-card { transition: transform 250ms ease, box-shadow 250ms ease; }
+.news-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(20,36,58,.10); }
+.explore-link { transition: padding-left 200ms ease, color 200ms ease; }
+.explore-link:hover { padding-left: 6px; color: var(--brand); }
+
+/* Legacy components use these brand utility classes */
+.news-accent::after { background: var(--brand); }
+.breaking-news { border-color: #dceaf3; background: #f0f6fa; }
+.breaking-label { background: var(--brand-dark); }
+.category-badge { transition: background-color 200ms ease, color 200ms ease; }
+.newsletter-glow { background: radial-gradient(circle at 10% 20%, rgba(8,123,193,.25), transparent 35%), radial-gradient(circle at 90% 80%, rgba(117,200,240,.18), transparent 35%), #14243a; }
+
+@keyframes breakingPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes breakingSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes newsFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.news-reveal { animation: newsFadeUp 600ms ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

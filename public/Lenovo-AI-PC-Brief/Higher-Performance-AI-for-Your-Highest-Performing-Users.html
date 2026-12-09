@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>EDM 1 — AI PC Performance &amp; Productivity</title>
+
+    <style>
+        :root {
+            --ink: #26202a;
+            --muted: #5e5360;
+            --coral: #ff786f;
+            --pink: #f02c67;
+            --red: #d7193f;
+            --pale: #fff3f3;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            width: 100%;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            width: 100%;
+            background: #f5eef1;
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .email {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            background: #fff;
+            border-radius: 0px;
+            box-shadow: 0 14px 45px rgba(82, 20, 47, .13);
+        }
+
+        .topline {
+            height: 7px;
+        }
+
+        .eyebrow {
+            padding: 22px 34px 12px;
+            color: #b51d48;
+            font-size: 12px;
+            line-height: 1.4;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        /* ---------- HERO / BANNER ---------- */
+        .hero {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            line-height: normal;
+            background: #c92855;
+            container-type: inline-size;   /* lets banner text scale with banner width (cqw) */
+        }
+
+        .hero > img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: cover;
+        }
+
+        .lenovo-logo {
+            position: absolute;
+            top: -3%;
+            right: 20px;
+            width: 120px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .lenovo-logo img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transform: rotate(0deg) scale(1.2) translateY(-2px);
+        }
+
+        /* Lenovo Aura Edition branding */
+        .hero-caption {
+            position: absolute;
+            inset: 0;
+            padding: 0;
+            color: #fff;
+            text-align: center;
+            background: none;
+        }
+
+        .aura-brand {
+            position: absolute;
+            top: 7%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            line-height: 1.15;
+            color: #fff;
+        }
+
+        .lenovo-title {
+            font-size: 30px;
+            font-weight: 400;
+            letter-spacing: -1px;
+        }
+
+        .aura-title {
+            margin-top: 3px;
+            font-size: 10px;
+            letter-spacing: 4px;
+            font-weight: 500;
+        }
+
+        .intel-title {
+            margin-top: 5px;
+            font-size: clamp(10px, 1.1vw, 13px);
+        }
+
+        /* Main banner text */
+        .banner-text {
+            position: absolute;
+            left: 50%;
+            bottom: 5.5%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 900px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .banner-text h1 {
+            margin: 0 0 10px;
+            font-size: 50px;
+            font-weight: 500;
+            line-height: 1.12;
+            letter-spacing: -1px;
+        }
+
+        .banner-subtitle {
+            margin: 0 auto 12px;
+            max-width: 750px;
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .banner-description {
+            margin: 0 auto;
+            max-width: 700px;
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .hero-caption .brand {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero-caption .tagline {
+            margin-top: 6px;
+            font-size: 13px;
+            letter-spacing: .4px;
+        }
+
+        /* ---------- CONTENT ---------- */
+        .content {
+            padding: 10px 42px 38px;
+        }
+
+        .content h2 {
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.2;
+            overflow-wrap: break-word;
+        }
+
+        .kicker {
+            margin: 0 0 10px;
+            color: #d51f4d;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 16px;
+            font-size: clamp(28px, 4.5vw, 40px);
+            line-height: 1.12;
+            letter-spacing: -1.2px;
+        }
+
+        .intro {
+            margin: 0 0 16px;
+            color: #453943;
+            font-size: 17px;
+            line-height: 1.55;
+        }
+
+        .body-copy {
+            margin: 0 0 24px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .copy {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .section-title {
+            margin: 0 0 16px;
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 0 0 24px;
+        }
+
+        .feature {
+            min-width: 0;
+            padding: 17px 17px 16px;
+            border: 1px solid #f7d9e1;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #fffafa, #fff1f5);
+        }
+
+        .feature-icon {
+            display: inline-flex;
+            width: 30px;
+            height: 30px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            border-radius: 9px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--red), var(--coral));
+        }
+
+        .feature h3 {
+            margin: 0 0 7px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .feature p {
+            margin: 0;
+            color: #64545e;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .closing {
+            margin: 0 0 23px;
+            color: #453943;
+            font-size: 15px;
+            line-height: 1.65;
+        }
+
+        .cta-wrap {
+            padding: 0px 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .cta-wrap p {
+            margin: 0 0 15px;
+            color: black;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .cta {
+            display: inline-block;
+            max-width: 100%;
+            padding: 14px 24px;
+            border: 2px solid #fff;
+            border-radius: 7px;
+            background: linear-gradient(115deg, #d7193f, #ed2d68 60%, #ff7d70);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(70, 0, 25, .2);
+        }
+
+        .footer {
+            padding: 21px 28px 25px;
+            color: #897b84;
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.7;
+            background: #fff8fa;
+        }
+
+        .footer strong {
+            color: #c61b48;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+
+        /* Tablet / small laptop: banner text + logo scale with the banner width.
+           Values equal the desktop sizes at 800px, so it blends in with no jump. */
+        @media (min-width: 601px) and (max-width: 800px) {
+            .lenovo-logo {
+                top: -3%;
+                right: 2.5cqw;
+                width: 15cqw;
+                height: 27.5cqw;
+            }
+
+            .lenovo-title {
+                font-size: 30px;             /* fallback */
+                font-size: 3.75cqw;
+            }
+
+            .aura-title {
+                font-size: 10px;             /* fallback */
+                font-size: 1.25cqw;
+                letter-spacing: .4em;
+            }
+
+            .intel-title {
+                font-size: 13px;             /* fallback */
+                font-size: 1.6cqw;
+            }
+
+            .banner-text h1 {
+                font-size: 50px;             /* fallback */
+                font-size: 6.25cqw;
+                margin-bottom: 1.25cqw;
+            }
+
+            .banner-subtitle {
+                font-size: 17px;             /* fallback */
+                font-size: 2.125cqw;
+                margin-bottom: 1.5cqw;
+            }
+
+            .banner-description {
+                font-size: 17px;             /* fallback */
+                font-size: 2.125cqw;
+            }
+
+            .content {
+                padding: 28px 30px 34px;
+            }
+
+            .content h2 {
+                font-size: clamp(24px, 3.5vw, 30px);
+            }
+
+            .copy {
+                font-size: 18px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            body {
+                padding: 0;
+                background: #fff;
+            }
+
+            .email {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .eyebrow {
+                padding: 18px 20px 10px;
+            }
+
+            .hero > img {
+                display: block;
+                width: 100%;
+                height: 430px;
+                min-height: 0;
+                object-fit: cover;
+                object-position: center top;
+            }
+
+            .lenovo-logo {
+                top: -3%;
+                right: 3.2cqw;
+                width: 20cqw;
+                height: 36cqw;
+            }
+
+            .hero-caption {
+                padding: 40px 16px 17px;
+            }
+
+            .aura-brand {
+                top: 5%;
+                left: 50%;
+                width: 100%;
+            }
+
+            .lenovo-title {
+                font-size: clamp(20px, 6vw, 27px);
+                letter-spacing: -0.5px;
+            }
+
+            .aura-title {
+                margin-top: 3px;
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+
+            .intel-title {
+                margin-top: 5px;
+                font-size: 10px;
+            }
+
+            .banner-text {
+                left: 50%;
+                bottom: 4%;
+                width: 92%;
+                max-width: none;
+                transform: translateX(-50%);
+            }
+
+            .banner-text h1 {
+                margin-bottom: 8px;
+                font-size: clamp(24px, 7vw, 30px);
+                line-height: 1.12;
+                letter-spacing: -0.5px;
+            }
+
+            .banner-subtitle {
+                margin-bottom: 8px;
+                font-size: clamp(12px, 3.5vw, 14px);
+                line-height: 1.3;
+            }
+
+            .banner-description {
+                font-size: clamp(11px, 3.2vw, 13px);
+                line-height: 1.3;
+            }
+
+            .content {
+                padding: 24px 20px 30px;
+            }
+
+            .content h2 {
+                font-size: clamp(23px, 6vw, 29px);
+                line-height: 1.2;
+            }
+
+            .copy {
+                font-size: 17px;
+                line-height: 1.5;
+            }
+
+            .intro {
+                font-size: 16px;
+            }
+
+            .body-copy,
+            .closing {
+                font-size: 14px;
+                line-height: 1.65;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .feature {
+                padding: 16px;
+            }
+
+            .cta-wrap {
+                padding: 12px 0;
+            }
+
+            .cta-wrap p {
+                font-size: 15px;
+            }
+
+            .cta {
+                display: block;
+                width: 100%;
+                padding: 13px 14px;
+                font-size: 13px;
+                line-height: 1.45;
+                text-align: center;
+                overflow-wrap: break-word;
+            }
+        }
+
+        /* Very small phones */
+        @media (max-width: 360px) {
+            .hero > img {
+                height: 400px;
+            }
+
+            .banner-text {
+                width: 94%;
+                bottom: 3%;
+            }
+
+            .banner-text h1 {
+                font-size: 23px;
+            }
+
+            .banner-subtitle {
+                font-size: 11px;
+            }
+
+            .banner-description {
+                font-size: 10px;
+            }
+
+            .content {
+                padding-right: 16px;
+                padding-left: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cta {
+                transition: none;
+            }
+        }
+
+        
+.registered-mark {
+    font-size: 0.55em;
+    vertical-align: super;
+    line-height: 0;
+    margin-left: 1px;
+}
+
+.aura-text {
+    position: static;      /* Lenovo block now centers on the full banner width */
+    display: block;
+}
+
+.intel-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    transform: translateY(-19px);
+}
+
+.intel-logo {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.intel-divider {
+    width: 1px;
+    height: 44px;
+    background: #fff;
+}
+
+.intel-vpro-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+    line-height: 1;
+    text-align: left;
+}
+
+.intel-wordmark {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.vpro-wordmark {
+    margin-top: 2px;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.lenovo-block {
+    text-align: center;
+}    
+  .intel-caption {
+    margin-top: 6px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-align: left;
+}
+   .intel-block {
+    position: absolute;
+    left: 20px;
+    top: 24px;                 /* was top: 50% */
+    transform: none;           /* was translateY(-50%) */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* =====================================================
+   RESPONSIVE: INTEL BLOCK
+   These sit AFTER the base .intel-* rules above so they
+   override them. Desktop (above 800px) is unchanged.
+   ===================================================== */
+
+/* Tablet: pixel sizes divided by 8, so it matches desktop at 800px */
+@media (min-width: 601px) and (max-width: 800px) {
+    .intel-block    { left: 2.5cqw; top: 3cqw; }
+    .intel-group    { gap: 1.25cqw; transform: translateY(-2.4cqw); }
+    .intel-logo     { width: 6cqw; height: 6cqw; }
+    .intel-divider  { height: 5.5cqw; }
+    .intel-wordmark { font-size: 3cqw; }
+    .vpro-wordmark  { font-size: 2.5cqw; margin-top: 0.25cqw; }
+    .intel-caption  { font-size: 1.5cqw; margin-top: 0.75cqw; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .intel-block    { left: 3.2cqw; top: 0; }
+    .intel-group    { gap: 1.6cqw; transform: none; }
+    .intel-logo     { width: 9cqw; height: 9cqw; }
+    .intel-divider  { height: 8.5cqw; }
+    .intel-wordmark { font-size: 4.5cqw; }
+    .vpro-wordmark  { font-size: 3.7cqw; margin-top: 0.5cqw; }
+    .intel-caption  { font-size: 2.4cqw; margin-top: 1.1cqw; }
+}
+</style>
+</head>
+
+<body>
+    <main class="email" aria-label="Lenovo AI PC campaign email">
+        <div class="hero">
+            <img src="Images/banner1.png" alt="Lenovo Aura Edition AI PC campaign" />
+
+            <div class="lenovo-logo">
+                <img src="Images/Lenovo_SFTA-Mark-Top-Align-Red-White.png" alt="Lenovo Logo" />
+            </div>
+
+            <div class="hero-caption">
+            <div class="aura-brand">
+    <div class="aura-text">
+
+        <div class="intel-block">
+            <div class="intel-group">
+                <img class="intel-logo" src="Images/intellogo.png" alt="Intel Core Ultra 7" />
+                <span class="intel-divider"></span>
+                <div class="intel-vpro-text">
+                    <span class="intel-wordmark">intel</span>
+                    <span class="vpro-wordmark">vPRO</span>
+                </div>
+            </div>
+
+            <span class="intel-caption">AI PCs built for business</span>
+        </div>
+
+        <div class="lenovo-block">
+            <div class="lenovo-title">Lenovo</div>
+            <div class="aura-title">AURA EDITION</div>
+            <div class="intel-title">imagined with Intel</div>
+        </div>
+
+    </div>
+</div>
+
+                <div class="banner-text">
+                    <h1>An elevated PC experience</h1>
+
+                    <p class="banner-subtitle">
+                        67% of enterprises are increasing investments in GenAI —
+                        but will their users have the right PCs to fully leverage it?
+                    </p>
+
+                    <p class="banner-description">
+                        The Lenovo ThinkPad<sup class="registered-mark">®</sup> X9 Aura Edition Series, imagined
+                        with Intel, delivers an ultra-premium, enterprise-level user
+                        experience with next-gen AI capabilities.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <section class="content">
+            <h2>Higher-Performance AI for Your Highest-Performing Users</h2>
+            <p class="copy">Discover the Lenovo ThinkPad X9 Aura Edition, designed for premium AI experiences,
+                productivity, and mobility</p>
+            <p class="body-copy">The Lenovo ThinkPad X9 Aura Edition Series, imagined with Intel, combines
+                next-generation AI capabilities, powerful Intel Core Ultra processors, and a premium, portable design to
+                help users work smarter and stay productive wherever work takes them.</p>
+            <h2 class="section-title">Designed for the way your teams work</h2>
+            <div class="features">
+                <article class="feature"><span class="feature-icon" aria-hidden="true">✦</span>
+                    <h3>Premium AI Performance</h3>
+                    <p>Experience AI-enhanced productivity powered by Intel Core Ultra processors and an integrated
+                        Neural Processing Unit (NPU).</p>
+                </article>
+                <article class="feature"><span class="feature-icon" aria-hidden="true">↗</span>
+                    <h3>Productivity on the Move</h3>
+                    <p>A lightweight, streamlined design and all-day battery life support work from different locations.
+                    </p>
+                </article>
+                <article class="feature"><span class="feature-icon" aria-hidden="true">◎</span>
+                    <h3>Enhanced Collaboration</h3>
+                    <p>Advanced camera, audio capabilities, and AI-powered features support virtual meetings and
+                        everyday collaboration.</p>
+                </article>
+                <article class="feature"><span class="feature-icon" aria-hidden="true">◇</span>
+                    <h3>A Premium User Experience</h3>
+                    <p>Lenovo Aura Edition brings personalized experiences designed around individual working styles.
+                    </p>
+                </article>
+            </div>
+            <p class="closing">Equip your highest-performing users with AI PCs built for business.</p>
+            <div class="cta-wrap">
+                <p>Ready to elevate your team’s PC experience?</p>
+
+                <a class="cta" id="campaign-cta" href="/Microsite-Lenovo-AI-PC-Campaign.html" target="_blank"
+                    rel="noopener">
+                    Explore the Lenovo ThinkPad X9 Aura Edition →
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

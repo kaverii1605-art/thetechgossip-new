@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crown Workspace | Office Relocation</title>
+
+     <link rel="icon" type="image/png" href="images/crown-favicon.png">
+    <style>
+
+        html{
+             scroll-behavior: smooth;
+        }
+        :root {
+            --orange: #f36c21;
+            --orange-dark: #d95716;
+            --ink: #171717;
+            --muted: #5e5e5e;
+            --line: #e6e6e6
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 100%;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--ink)
+        }
+
+        body {
+            background: #fff
+        }
+
+        .site-logo {
+            height: 54px;
+            padding: 3px 16px;
+            background: #fff;
+            display: flex;
+            align-items: center
+        }
+
+        .site-logo img {
+            display: block;
+            width: 130px;
+            max-height: 39px;
+            object-fit: contain;
+            object-position: left center
+        }
+
+        .hero {
+            height: 260px;
+            background: #111;
+            color: #fff;
+            position: relative;
+            padding: 52px max(calc((100% - 1380px)/2), 6%);
+            display: flex;
+            align-items: center
+        }
+
+        .hero-inner {
+            max-width: 550px
+        }
+
+        .kicker {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .6px;
+            color: #ff7b32;
+            text-transform: uppercase;
+            margin: 0 0 12px
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 2.5vw, 38px);
+            line-height: 1.12;
+            letter-spacing: -.6px;
+            margin: 0 0 13px;
+            max-width: 530px
+        }
+
+        .hero p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #ededed;
+            max-width: 510px;
+            margin: 0 0 19px
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: var(--orange);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 2px;
+            padding: 12px 17px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase
+        }
+
+        .hero-button:hover,
+        .submit:hover {
+            background: var(--orange-dark)
+        }
+
+        .main {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 28px 24px 42px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 565px;
+    gap: 40px;
+    align-items: start;
+}
+
+        .content {
+            padding: 0 0 0 0
+        }
+
+        .content h2 {
+            font-size: 25px;
+            line-height: 1.25;
+            margin: 0 0 12px
+        }
+
+        .intro {
+            font-size: 16px;
+            line-height: 1.65;
+            color: #333;
+            margin: 0 0 24px;
+            max-width: 650px
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 22px;
+            margin-bottom: 22px
+        }
+
+        .benefit {
+            padding: 0 0 16px;
+            margin-bottom: 13px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .benefit h3 {
+            font-size: 19px;
+            line-height: 1.35;
+            margin: 0 0 7px
+        }
+
+        .benefit h3 span {
+            color: var(--orange);
+            font-size: 17px;
+            margin-right: 7px
+        }
+
+        .benefit p {
+            font-size: 11px;
+            line-height: 1.55;
+            color: #6c6c6c;
+            margin: 0
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: #f5f5f5;
+            border: 1px solid #ededed;
+            padding: 18px 10px;
+            margin: 0 0 28px;
+            text-align: center
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--orange);
+            font-size: 22px;
+            margin-bottom: 5px
+        }
+
+        .stat span {
+            font-size: 9px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: .3px
+        }
+
+        .bottom-cta {
+            text-align: center;
+            padding: 0 10px
+        }
+
+        .bottom-cta h2 {
+            font-size: 20px;
+            margin: 0 0 8px
+        }
+
+        .bottom-cta p {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.5;
+            margin: 0 auto;
+            max-width: 420px
+        }
+
+        .form-card {
+            position: relative;
+            margin-top: -58px;
+            background: #d0bdbd;
+            border-radius: 11px;
+            padding: 23px 21px 20px;
+            z-index: 2
+        }
+
+        .form-card h2 {
+            font-size: 22px;
+            margin: 0 0 7px
+        }
+
+        .form-card .form-subtitle {
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0 0 16px;
+            color: #3d3333
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px 10px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0
+        }
+
+        .field.full {
+            grid-column: 1/-1
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #382f2f
+        }
+
+        label .required {
+            color: #c33
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 9px;
+            border: 1px solid #d7d0d0;
+            border-radius: 2px;
+            background: #fff;
+            color: #222;
+            font: inherit;
+            font-size: 14px;
+            outline: none
+        }
+
+        textarea {
+            min-height: 62px;
+            resize: vertical
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 2px #f36c2120
+        }
+
+        .consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            margin: 12px 0;
+            font-size: 11px;
+            line-height: 1.45;
+            color: #554b4b
+        }
+
+        .consent input {
+            width: 12px;
+            min-height: 12px;
+            height: 12px;
+            margin: 1px 0 0;
+            flex: 0 0 12px
+        }
+
+        .submit {
+            border: 0;
+            background: var(--orange);
+            color: #fff;
+            padding: 14px 25px;
+            border-radius: 2px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .required-note {
+            float: right;
+            font-size: 8px;
+            color: #665b5b;
+            margin-top: 8px
+        }
+
+        footer {
+            min-height: 75px;
+            background: #111;
+            color: #fff;
+            text-align: center;
+            padding: 15px 12px 12px
+        }
+
+        footer img {
+            display: block;
+            width: 125px;
+            max-height: 25px;
+            object-fit: contain;
+            margin: 0 auto 8px
+        }
+
+        footer p {
+            font-size: 9px;
+            color: #c9c9c9;
+            margin: 0 0 7px
+        }
+
+        .footer-links {
+            font-size: 9px
+        }
+
+        .footer-links a {
+            color: #fff;
+            margin: 0 7px;
+            text-decoration: underline
+        }
+
+        @media(max-width:760px) {
+            .hero {
+                height: auto;
+                min-height: 250px;
+                padding: 38px 24px
+            }
+
+            .main {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                padding: 28px 20px 35px
+            }
+
+            .form-card {
+                grid-row: 1;
+                margin-top: -60px;
+                max-width: 500px;
+                width: 100%;
+                justify-self: center
+            }
+
+            .content {
+                grid-row: 2
+            }
+
+            .hero h1 {
+                font-size: 30px
+            }
+        }
+
+        @media(max-width:430px) {
+            .benefits {
+                grid-template-columns: 1fr
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .field.full {
+                grid-column: auto
+            }
+
+            .stats {
+                padding: 15px 5px
+            }
+
+            .stat strong {
+                font-size: 19px
+            }
+        }
+
+        .hero {
+            min-height: 460px;
+            background:
+                linear-gradient(90deg,
+                    rgba(0, 0, 0, 0.75) 0%,
+                    rgba(0, 0, 0, 0.45) 55%,
+                    rgba(0, 0, 0, 0.15) 100%),
+                url("Images/banner.png");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            color: #fff;
+            padding: 52px 6%;
+            display: flex;
+            align-items: center;
+        }
+
+        .track .field {
+    margin-top: 11px;
+}
+    </style>
+</head>
+
+<body>
+    <header class="site-logo">
+        <img src="Images/CWS_RGB.jpg" alt="Crown Workspace">
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <p class="kicker">OFFICE RELOCATION & WORKSPACE SOLUTIONS</p>
+            <h1>Make your next workplace move simpler.</h1>
+            <p>From planning and relocation to specialist storage, Crown Workspace helps your team move with less
+                disruption and greater confidence.</p>
+            <a class="hero-button" href="#enquiry-form">Talk to our team</a>
+        </div>
+    </section>
+
+    <main class="main">
+        <section class="content">
+            <h2>Workspace moves, managed from start to finish.</h2>
+            <p class="intro">Whether you are moving an office, reconfiguring a workplace or managing specialist assets,
+                our team can coordinate the details so your people can stay focused on business.</p>
+
+            <div class="benefits">
+                <article class="benefit">
+                    <h3><span>01</span>	
+Discovery & Planning</h3>
+                    <p>Understand your requirements and plan the move around your business.</p>
+                </article>
+                <article class="benefit">
+                    <h3><span>02</span>Professional Packing & Secure Transport</h3>
+                    <p>Ensure office assets are packed, labelled and transported with care.</p>
+                </article>
+                <article class="benefit">
+                    <h3><span>03</span> IT Setup & Office Reconfiguration</h3>
+                    <p>Support setup at the new office so your team can get back to work.</p>
+                </article>
+                <article class="benefit">
+                    <h3><span>04</span>Dedicated Project Management</h3>
+                    <p>A single point of contact from planning through setup and post-move support.</p>
+                </article>
+            </div>
+
+         
+            <div class="bottom-cta">
+                <h2>Planning a workplace move?</h2>
+                <p>Tell us a little about your requirements and Crown Workspace will help you explore the right
+                    solution.</p>
+            </div>
+        </section>
+
+        <aside class="form-card" id="enquiry-form">
+            <h2>Let's talk about your move</h2>
+            <p class="form-subtitle">Complete the form and our team will get in touch.</p>
+           <form id="enquiryForm" >
+    <div class="form-grid">
+        <div class="field"><label for="firstName">First Name <span class="required">*</span></label><input id="firstName" name="firstName" autocomplete="given-name" required></div>
+        <div class="field"><label for="lastName">Last Name <span class="required">*</span></label><input id="lastName" name="lastName" autocomplete="family-name" required></div>
+        <div class="field"><label for="jobTitle">Job Title<span class="required">*</span></label><input id="jobTitle" name="jobTitle" autocomplete="organization-title" required></div>
+        <div class="field"><label for="company">Company Name <span class="required">*</span></label><input id="company" name="company" autocomplete="organization" required></div>
+        <div class="field"><label for="phone">Phone Number <span class="required">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="email">Email <span class="required">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    </div> <!-- form-grid closes here -->
+
+    <div id="officeQuestions" class="track">
+     
+        <div class="field">
+            <label for="officeBudget">1. Budget: What is the size of the office space you're relocating? <span class="required">*</span></label>
+            <select id="officeBudget" name="officeBudget" required>
+                <option value="">Select...</option>
+                <option value="below-10000">Below 10,000 sq. ft. (not qualified)</option>
+                <option value="10000-24999">10,000 to 24,999 sq. ft. (qualifies)</option>
+                <option value="25000-plus">25,000 sq. ft. and above (qualifies)</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="officeAuthority">2. Authority: What is your role in choosing the relocation partner? <span class="required">*</span></label>
+            <select id="officeAuthority" name="officeAuthority" required>
+                <option value="">Select...</option>
+                <option>Admin Head / Facilities Head / Procurement Head / Real Estate Head / CFO (qualifies)</option>
+                <option>Manager / Senior Manager involved in vendor selection (qualifies)</option>
+                <option>Gathering information for someone else (nurture)</option>
+                <option>Other (nurture)</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="officeNeed">3. Need: Where are you in your relocation planning? <span class="required">*</span></label>
+            <select id="officeNeed" name="officeNeed" required>
+                <option value="">Select...</option>
+                <option>Exploring or researching end-to-end relocation providers or planners (qualifies)</option>
+                <option>Evaluating shortlisted providers (qualifies)</option>
+                <option>Already finalized a provider or handling in-house (not qualified)</option>
+                <option>Just gathering general information (not qualified)</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="officeTimeline">4. Timeline: When do you plan to finalize your relocation partner? <span class="required">*</span></label>
+            <select id="officeTimeline" name="officeTimeline" required>
+                <option value="">Select...</option>
+                <option>Within 1 month (qualifies)</option>
+                <option>1 to 3 months (qualifies)</option>
+                <option>3 to 6 months (nurture)</option>
+                <option>6+ months or no fixed timeline (not qualified)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Track B: keep hidden + disabled until you add a track switcher -->
+    <div id="factoryQuestions" class="track" hidden>
+        <h3>Track B: Factory Relocation</h3>
+        <!-- same structure as Track A, with <select disabled> -->
+    </div>
+
+    <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about my enquiry and understand that my information will be handled in accordance with the Privacy Policy.</span></label>
+
+    <div class="form-footer">
+        <button class="submit" type="submit">Submit</button>
+        <span class="required-note">* Mandatory field</span>
+    </div>
+</form>
+        </aside>
+    </main>
+
+    <!-- <footer>
+        <img src="Images/CWS_RGB.jpg" alt="Crown Workspace">
+        <p>Workspace solutions, wherever business takes you.</p>
+        <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Website</a></div>
+    </footer> -->
+</body>
+
+
+<script>
+function showRelocationQuestions() {
+    const track = document.getElementById("relocationTrack").value;
+
+    const office = document.getElementById("officeQuestions");
+    const factory = document.getElementById("factoryQuestions");
+
+    office.hidden = track !== "office";
+    factory.hidden = track !== "factory";
+
+    office.querySelectorAll("select").forEach(select => {
+        select.disabled = track !== "office";
+        select.required = track === "office";
+        if (track !== "office") select.value = "";
+    });
+
+    factory.querySelectorAll("select").forEach(select => {
+        select.disabled = track !== "factory";
+        select.required = track === "factory";
+        if (track !== "factory") select.value = "";
+    });
+}
+
+
+</script>
+
+
+<!-- PDF generation library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+<script>
+document.getElementById("enquiryForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    // Validate all required form fields
+    if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+    }
+
+    // Download your existing PDF
+    const pdfLink = document.createElement("a");
+    pdfLink.href = "pdf/CWS%20Whitepaper%20-%20Refresh%20Relocate%20or%20Remove.pdf";
+    pdfLink.download = "Office-Relocation.pdf";
+
+    document.body.appendChild(pdfLink);
+    pdfLink.click();
+    pdfLink.remove();
+});
+</script>
+</body>
+</html>
+
+</body>
+</html>
+
+</html>

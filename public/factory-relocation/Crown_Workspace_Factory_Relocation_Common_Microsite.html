@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Factory Relocation Solutions | Crown Workspace India</title>
+
+    <meta name="description"
+        content="Manufacturing unit, pharmaceutical facility, laboratory and industrial machinery relocation solutions with Crown Workspace India.">
+
+    <link rel="icon" type="image/png" href="Images/crown-favicon.png">
+
+    <style>
+        :root {
+            --navy: #142d45;
+            --navy-dark: #0c2033;
+            --navy-light: #244660;
+            --orange: #e66e32;
+            --orange-light: #f18b55;
+            --ink: #243444;
+            --muted: #687989;
+            --pale: #f3f6f8;
+            --line: #e1e7ec;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+          font-family: 'DM Sans', Arial, sans-serif;
+            color: var(--ink);
+            background: var(--white);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .wrap {
+            width: min(1204px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            position: relative;
+            z-index: 5;
+        }
+
+        .head {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .logo-link {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .company-logo {
+            width: 110px;
+            height: 70px;
+            display: block;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        /* BUTTONS */
+
+        .btn,
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: var(--orange);
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 23px;
+            border: 1px solid var(--orange);
+            border-radius: 3px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .25s ease;
+        }
+
+        .btn:hover,
+        button:hover {
+            background: #ca5724;
+            border-color: #ca5724;
+            transform: translateY(-2px);
+        }
+
+        .btn.alt {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, .75);
+            color: #fff;
+            margin-left: 10px;
+        }
+
+        .btn.alt:hover {
+            background: #fff;
+            color: var(--navy);
+        }
+
+        /* HERO */
+
+      .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(105deg, rgba(9, 29, 47, .94), rgba(20, 45, 69, .73), rgba(20, 45, 69, .38)),
+                url("./Images/factory_banner.png");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            color: #fff;
+            padding: 60px 0 60px;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 480px;
+            height: 480px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            border-radius: 50%;
+            right: -120px;
+            top: -180px;
+            box-shadow:
+                0 0 0 45px rgba(255, 255, 255, .025),
+                0 0 0 95px rgba(255, 255, 255, .02);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 250px;
+            height: 250px;
+            background: rgba(230, 110, 50, .10);
+            border-radius: 50%;
+            right: 12%;
+            bottom: -150px;
+            filter: blur(3px);
+        }
+
+        .hero-in {
+            max-width: 850px;
+            position: relative;
+        }
+
+        .eyebrow,
+        small {
+            display: inline-block;
+            color: var(--orange);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero .eyebrow {
+            color: #ffad7e;
+            border-left: 3px solid var(--orange);
+            padding-left: 12px;
+        }
+
+        h1 {
+            max-width: 820px;
+            font-size: 50px;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin: 25px 0 22px;
+            font-weight: 750;
+        }
+
+        .hero h1 span {
+            color: #ff9a67;
+        }
+
+        .hero p {
+            max-width: 730px;
+            font-size: 18px;
+            line-height: 1.75;
+            color: #dce7ef;
+            margin: 0 0 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* INTRO */
+
+        .intro {
+            max-width: 900px;
+            padding: 50px 0 25px;
+        }
+
+        h2 {
+            color: var(--navy);
+            font-size: clamp(27px, 3.2vw, 36px);
+            line-height: 1.2;
+            letter-spacing: -.6px;
+            margin: 14px 0 18px;
+        }
+
+        .intro p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.85;
+            margin: 0;
+        }
+
+        /* SOLUTIONS */
+
+        .solutions {
+            padding-bottom: 25px;
+        }
+
+       .split {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 55px;
+            align-items: center;
+            padding: 25px 0;
+            border-top: 1px solid var(--line);
+        }
+        /* .split:nth-child(even) {
+            background: linear-gradient(90deg, #fff, #f8fafb);
+        } */
+
+        .split-content {
+            position: relative;
+        }
+
+        .split-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: rgba(230, 110, 50, .28);
+            font-size: 36px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .split h2 {
+            font-size: 27px;
+            margin: 12px 0 16px;
+        }
+
+        .split p {
+            color: var(--muted);
+            margin: 0;
+            line-height: 1.85;
+        }
+
+       .split ul {
+            list-style: none;
+            padding: 20px 25px;
+            background: var(--pale);
+            border-radius: 5px;
+            border-left: 3px solid var(--orange);
+        }
+
+        .split li {
+            position: relative;
+            padding: 12px 0 12px 27px;
+            border-bottom: 1px solid #e2e8ed;
+            color: #425365;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .split li:last-child {
+            border-bottom: 0;
+        }
+
+        .split li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: var(--orange);
+            font-weight: 800;
+        }
+
+        /* PROCESS */
+
+        .process {
+            position: relative;
+            overflow: hidden;
+            background: #f2f5f7;
+            padding: 25px 0;
+        }
+
+        .process-heading {
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        .process-heading p {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+      .steps article {
+            position: relative;
+            background: #fff;
+            padding: 30px 24px;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            transition: all .3s ease;
+            overflow: hidden;
+        }
+
+        .steps article::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 3px;
+            background: var(--orange);
+            transition: width .3s ease;
+        }
+
+        .steps article:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 14px 30px rgba(20, 45, 69, .09);
+        }
+
+        .steps article:hover::after {
+            width: 100%;
+        }
+        .steps b {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: #fff1e9;
+            color: var(--orange);
+            border-radius: 50%;
+            font-size: 17px;
+        }
+
+        .steps h3 {
+            color: var(--navy);
+            font-size: 18px;
+            margin: 22px 0 9px;
+        }
+
+        .steps p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        /* ENQUIRY */
+
+        .enquiry {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 8% 100%, rgba(230, 110, 50, .12), transparent 30%),
+                linear-gradient(120deg, #10283e, #193a54);
+            color: #fff;
+            padding: 50px 0;
+        }
+
+        .enquiry::before {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: 50%;
+            right: -130px;
+            top: -150px;
+            box-shadow: 0 0 0 35px rgba(255, 255, 255, .025);
+        }
+
+        .enquiry .wrap {
+            position: relative;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 65px;
+            align-items: start;
+        }
+
+        .enquiry h2 {
+            color: #fff;
+            font-size: clamp(28px, 3vw, 37px);
+            margin: 40px 0;
+        }
+
+        .enquiry p {
+            color: #d5e0e8;
+            font-size: 15px;
+            line-height: 1.85;
+                margin-bottom: 40px;
+
+        }
+
+        .enquiry-info {
+            padding-top: 8px;
+        }
+
+        .enquiry-info > small {
+            color: #ffab7e;
+        }
+
+      .enquiry-logo {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .enquiry-logo img {
+            width: 110px;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        /* FORM */
+
+        /* FORM */
+
+.form {
+   position: relative;
+            margin-top: -16px;
+            background: #d0bdbd;
+            border-radius: 11px;
+            padding: 23px 21px 20px;
+            z-index: 2
+}
+
+.form h3 {
+    color: var(--navy);
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+.form > p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 25px;
+}
+
+/* Personal information fields */
+
+  .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px 17px;
+            margin-bottom: 23px;
+        }
+
+.field {
+    min-width: 0;
+}
+
+label {
+    display: block;
+    color: #34495b;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.required {
+    color: var(--orange);
+}
+
+/* Input, select and textarea */
+
+.form input:not([type="checkbox"]),
+.form select,
+.form textarea {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid #d5dde4;
+    border-radius: 3px;
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(230, 110, 50, .10);
+}
+
+.form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Qualification questions */
+
+.track {
+   
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+    margin-top: 25px;
+    padding-top: 23px;
+    border-top: 1px solid var(--line);
+}
+
+.track .field {
+    min-width: 0;
+}
+
+/* Consent checkbox */
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 25px;
+    color: #596b79;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.consent input[type="checkbox"] {
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
+    min-height: 16px;
+    margin: 2px 0 0;
+    padding: 0;
+    accent-color: var(--orange);
+    cursor: pointer;
+}
+
+.consent span {
+    flex: 1;
+}
+
+/* Submit button */
+
+.form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.form-footer .submit {
+    width: auto;
+    min-width: 160px;
+    min-height: 48px;
+    margin: 0;
+    padding: 13px 25px;
+    background: var(--orange);
+    color: #fff;
+    border: 1px solid var(--orange);
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.form-footer .submit:hover {
+    background: #ca5724;
+    border-color: #ca5724;
+    transform: translateY(-2px);
+}
+
+.required-note {
+    color: #788694;
+    font-size: 11px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .form {
+        padding: 28px;
+    }
+
+    .form-grid,
+    .track {
+        gap: 16px 12px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+    .form {
+        padding: 22px;
+    }
+
+    .form-grid,
+    .track {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .form-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-footer .submit {
+        width: 100%;
+    }
+}
+
+        /* FAQ */
+
+        .faq {
+            padding: 85px 0;
+        }
+
+        .faq-heading {
+            margin-bottom: 28px;
+        }
+
+        .faq details {
+            padding: 20px 22px;
+            margin-bottom: 12px;
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            background: #fff;
+            transition: border-color .2s ease, background .2s ease;
+        }
+
+        .faq details[open] {
+            border-color: rgba(230, 110, 50, .55);
+            background: #fffdfb;
+        }
+
+        .faq summary {
+            position: relative;
+            padding-right: 30px;
+            font-weight: 700;
+            color: var(--navy);
+            cursor: pointer;
+            list-style: none;
+            font-size: 15px;
+        }
+
+        .faq summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq summary::after {
+            content: "+";
+            position: absolute;
+            right: 0;
+            top: -5px;
+            color: var(--orange);
+            font-size: 24px;
+            font-weight: 400;
+        }
+
+        .faq details[open] summary::after {
+            content: "−";
+        }
+
+        .faq details p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 14px 0 0;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #0b1e30;
+            color: #dce5eb;
+            padding: 27px 0;
+            font-size: 12px;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-content span {
+            color: #ff9a67;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .split {
+                gap: 30px;
+            }
+
+            .grid {
+                gap: 35px;
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .wrap {
+                width: min(100% - 36px, 600px);
+            }
+
+            .head {
+                min-height: 75px;
+            }
+
+            .hero {
+                padding: 75px 0;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .intro {
+                padding: 65px 0 45px;
+            }
+
+            .split {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 42px 0;
+            }
+
+            .split-content {
+                padding-left: 42px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .enquiry {
+                padding: 65px 0;
+            }
+
+            .form {
+                padding: 27px;
+            }
+
+            .process,
+            .faq {
+                padding: 65px 0;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .company-logo {
+                width: 125px;
+                height: 62px;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            h1 {
+                font-size: 38px;
+                letter-spacing: -.8px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn,
+            .btn.alt {
+                width: 100%;
+                margin: 0;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .steps article {
+                min-height: auto;
+            }
+
+            .fields {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .form {
+                padding: 22px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .faq details {
+                padding: 17px;
+            }
+        }
+
+        .card-link {
+            display: block;
+            color: inherit;
+            border-radius: 5px;
+            transition: transform .3s ease;
+        }
+
+        .card-link:hover {
+            transform: translateX(5px);
+        }
+
+        .card-link h2 {
+            transition: color .3s ease;
+        }
+
+        .card-link:hover h2 {
+            color: var(--orange);
+        }
+
+        .card-link p {
+            margin-top: 12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="wrap head">
+            <a href="#" class="logo-link">
+                <img src="Images/CWS_RGB.jpg"
+                    alt="Crown Workspace Logo"
+                    class="company-logo">
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="wrap hero-in">
+
+<div class="eyebrow">
+FACTORY & INDUSTRIAL RELOCATION                </div>
+                <h1>
+                    Move Your Factory Forward with a
+                    Relocation Partner You Can Rely On
+                </h1>
+
+                <p>
+                    From manufacturing units and production facilities to pharmaceutical laboratories and industrial
+                    machinery, Crown Workspace India provides specialist relocation support planned around your
+                    operational requirements.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="btn" href="#enquiry">Discuss Your Factory Relocation <span>→</span></a>
+                    <a class="btn alt" href="#solutions">Explore Our Solutions</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INTRO -->
+        <section class="wrap intro">
+
+            <small>INDUSTRIAL RELOCATION SOLUTIONS</small>
+
+            <h2>Specialist Support for Complex Facility Moves</h2>
+
+            <p>
+                Relocating a factory or industrial facility is a complex undertaking. Machinery, production equipment,
+                specialist assets, IT systems, and facility requirements all need to be coordinated carefully. Crown
+                Workspace supports organisations through the planning, packing, transportation, setup, and post-move
+                stages of industrial relocation.
+            </p>
+
+        </section>
+
+        <!-- SOLUTIONS -->
+        <div class="wrap solutions" id="solutions">
+
+            <section class="split">
+                <a href="#enquiry" class="card-link">
+
+                <div class="split-content">
+                   
+                    <small>CROWN WORKSPACE INDIA</small>
+
+                    <h2>Relocating a Factory or Manufacturing Unit? Crown Workspace Can Help</h2>
+
+                    <p>
+                        Moving a manufacturing unit involves more than transporting equipment. Production assets,
+                        machinery, infrastructure, and operational requirements must be considered as part of a
+                        coordinated relocation plan. Crown Workspace supports manufacturing and production facility
+                        moves with tailored planning and specialist relocation services.
+                    </p>
+                </div>
+                </a>
+
+                <ul>
+                    <li>Manufacturing unit and production facility relocations</li>
+                    <li>Coordination of machinery, production equipment, and operational assets</li>
+                    <li>Packing, transportation, placement, and setup support</li>
+                    <li>Relocation planning aligned with facility and business requirements</li>
+                </ul>
+
+            </section>
+
+            <section class="split">
+ <a href="#enquiry" class="card-link">
+                <div class="split-content">
+                    
+                    <small>CROWN WORKSPACE INDIA</small>
+
+                    <h2>Planning a Manufacturing Unit Relocation? Start with the Right Expertise</h2>
+
+                    <p>
+                        Pharmaceutical facilities and research laboratories can contain sensitive instruments,
+                        research equipment, hazardous materials, and temperature-controlled assets. These environments
+                        require careful coordination and specialist handling. Crown Workspace has supported
+                        pharmaceutical R&amp;D and laboratory relocation projects across India.
+                    </p>
+                </div>
+</a>
+                <ul>
+                    <li>Pharmaceutical facilities and R&amp;D environments</li>
+                    <li>Laboratory and specialist equipment moves</li>
+                    <li>Coordination of sensitive instruments and temperature-controlled assets</li>
+                    <li>Careful planning for complex facility requirements</li>
+                </ul>
+
+            </section>
+
+            <section class="split">
+
+                 <a href="#enquiry" class="card-link">
+                <div class="split-content">
+                   
+                    <small>CROWN WORKSPACE INDIA</small>
+
+                    <h2>Relocating a Pharmaceutical Facility or Research Laboratory?</h2>
+
+                    <p>
+                        Industrial machinery and production equipment require handling plans suited to the assets
+                        being moved. Crown Workspace provides specialist packing and relocation support, including
+                        vacuum packing, custom crates, and secure handling, followed by transportation and coordinated
+                        placement.
+                    </p>
+                </div>
+</a>
+                <ul>
+                    <li>Specialist machinery packing and handling</li>
+                    <li>Vacuum packing and custom-crate solutions where required</li>
+                    <li>Secure transportation of industrial equipment</li>
+                    <li>Unpacking, placement, installation coordination, and post-move support</li>
+                </ul>
+
+            </section>
+
+            <section class="split">
+ <a href="#enquiry" class="card-link">
+                <div class="split-content">
+                  
+                    <small>CROWN WORKSPACE INDIA</small>
+
+                    <h2>Moving Industrial Machinery? Ensure Every Detail Is Planned</h2>
+
+                    <p>
+                        Every industrial environment has different operational, technical, and asset requirements.
+                        Crown Workspace develops tailored plans for complex, sensitive, regulated, and large-scale
+                        environments, including manufacturing facilities, laboratories, warehouses, and other
+                        specialist operations.
+                    </p>
+                </div>
+</a>
+                <ul>
+                    <li>Tailored plans for complex and specialised environments</li>
+                    <li>Warehouse and facility relocation support</li>
+                    <li>Coordination of equipment, IT systems, and operational assets</li>
+                    <li>Specialist handling based on the requirements of the move</li>
+                </ul>
+
+            </section>
+
+            <section class="split">
+ <a href="#enquiry" class="card-link">
+                <div class="split-content">
+                   
+                    <small>CROWN WORKSPACE INDIA</small>
+
+                    <h2>Keep Production Moving During Your Industrial Relocation</h2>
+
+                    <p>
+                        A factory relocation needs to account for production schedules, equipment movement, and the
+                        practical requirements of the business. Crown Workspace can plan relocation activities around
+                        operational needs, including scheduling work outside regular hours or during evenings and
+                        weekends where appropriate, to help minimise disruption.
+                    </p>
+                </div>
+</a>
+                <ul>
+                    <li>Relocation schedules shaped around operational requirements</li>
+                    <li>Coordination of specialist teams and equipment movement</li>
+                    <li>Flexible scheduling, including evenings and weekends where appropriate</li>
+                    <li>Dedicated project management throughout the relocation</li>
+                </ul>
+
+            </section>
+
+            <section class="split">
+ <a href="#enquiry" class="card-link">
+                <div class="split-content">
+                  
+                    <small>CROWN WORKSPACE INDIA</small>
+
+                    <h2>Simplify Complex Industrial Moves with Dedicated Project Management</h2>
+
+                    <p>
+                        Crown Workspace provides end-to-end relocation support through a structured process and a
+                        dedicated project manager. From understanding the requirements and preparing the move plan to
+                        packing, secure transportation, setup, and post-move support, the different stages are
+                        coordinated to help keep the relocation on track.
+                    </p>
+                </div>
+</a>
+
+                <ul>
+                    <li>Initial consultation and tailored relocation planning</li>
+                    <li>Professional packing and specialist handling</li>
+                    <li>Secure transportation and coordinated setup</li>
+                    <li>Post-move support following the relocation</li>
+                </ul>
+
+            </section>
+
+        </div>
+
+        <!-- PROCESS -->
+        <section class="process">
+ 
+            <div class="wrap">
+
+                <div class="process-heading">
+                    <small>HOW WE APPROACH YOUR MOVE</small>
+
+                    <h2>A Coordinated Approach to Your Factory Relocation</h2>
+
+                    <p>
+                        A structured approach helps coordinate every stage of your industrial relocation, from the
+                        initial assessment through to post-move support.
+                    </p>
+                </div>
+      
+                <div class="steps">
+
+                    <article>
+                        <b>01</b>
+                        <h3>Understand</h3>
+                        <p>
+                            Review the facility, assets, operational requirements, and objectives for the relocation.
+                        </p>
+                    </article>
+
+                    <article>
+                        <b>02</b>
+                        <h3>Plan</h3>
+                        <p>
+                            Develop a tailored plan covering schedules, specialist handling, packing, transportation,
+                            and setup.
+                        </p>
+                    </article>
+
+                    <article>
+                        <b>03</b>
+                        <h3>Pack &amp; Move</h3>
+                        <p>
+                            Prepare and pack machinery, equipment, and other assets, then coordinate secure
+                            transportation.
+                        </p>
+                    </article>
+
+                    <article>
+                        <b>04</b>
+                        <h3>Set Up &amp; Support</h3>
+                        <p>
+                            Coordinate placement and setup at the destination and provide post-move support.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ENQUIRY -->
+        <section class="enquiry" id="enquiry">
+
+            <div class="wrap grid">
+
+                <div class="enquiry-info">
+
+                    <small>START A CONVERSATION</small>
+
+                    <h2>Discuss Your Factory Relocation Requirements</h2>
+
+                    <p>
+                        Planning a manufacturing unit move, relocating machinery, or preparing to move a
+                        pharmaceutical facility or laboratory?
+                    </p>
+
+                    <p>
+                        Share your requirements with Crown Workspace India. The team can discuss your facility,
+                        operational needs, and the relocation support required.
+                    </p>
+
+                    <div class="enquiry-logo">
+                        <img src="Images/CWS_RGB.jpg" alt="Crown Workspace Logo">
+                    </div>
+
+                </div>
+
+                <div class="form">
+
+                    <h3>Discuss Your Relocation</h3>
+
+                    <p>Use the existing client-approved lead form in this section.</p>
+
+                    <!-- Replace this sample form with the existing client-approved Factory Relocation lead form. -->
+                      <form id="enquiryForm">
+                <div class="form-grid">
+                    <div class="field"><label for="firstName">First Name <span class="required">*</span></label><input id="firstName" name="firstName" autocomplete="given-name" required></div>
+                    <div class="field"><label for="lastName">Last Name <span class="required">*</span></label><input id="lastName" name="lastName" autocomplete="family-name" required></div>
+                    <div class="field"><label for="jobTitle">Job Title <span class="required">*</span></label><input id="jobTitle" name="jobTitle" autocomplete="organization-title" required></div>
+                    <div class="field"><label for="company">Company Name <span class="required">*</span></label><input id="company" name="company" autocomplete="organization" required></div>
+                    <div class="field"><label for="phone">Phone Number <span class="required">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+                    <div class="field"><label for="email">Email <span class="required">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+                </div>
+
+                <!-- Factory relocation qualifying questions.
+                     data-lead holds the internal status (qualified / nurture / disqualified)
+                     so it is not shown to visitors.
+                     TODO: question 1 (scope) has no data-lead yet. Add the status for each option. -->
+                <div id="factoryQuestions" class="track">
+                    <div class="field">
+                        <label for="factoryBudget">1. What is the scope of the factory relocation? <span class="required">*</span></label>
+                        <select id="factoryBudget" name="factoryBudget" required>
+                            <option value="">Select...</option>
+                            <option>Entire factory / full plant</option>
+                            <option>Partial relocation (specific lines or sections)</option>
+                            <option>Single machine or equipment move</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="factoryAuthority">2. What is your role in choosing the relocation partner? <span class="required">*</span></label>
+                        <select id="factoryAuthority" name="factoryAuthority" required>
+                            <option value="">Select...</option>
+                            <option data-lead="qualified">Plant Head / Operations Director / Capex Head / EHS Head / Procurement Head</option>
+                            <option data-lead="qualified">Manager / Senior Manager involved in vendor selection</option>
+                            <option data-lead="nurture">Gathering information for someone else</option>
+                            <option data-lead="nurture">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="factoryNeed">3. Where are you in your relocation planning? <span class="required">*</span></label>
+                        <select id="factoryNeed" name="factoryNeed" required>
+                            <option value="">Select...</option>
+                            <option data-lead="qualified">Exploring or researching end-to-end factory relocation providers or planners</option>
+                            <option data-lead="qualified">Evaluating shortlisted providers</option>
+                            <option data-lead="disqualified">Already finalized a provider or handling in-house</option>
+                            <option data-lead="disqualified">Just gathering general information</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="factoryTimeline">4. When do you plan to finalize your relocation partner? <span class="required">*</span></label>
+                        <select id="factoryTimeline" name="factoryTimeline" required>
+                            <option value="">Select...</option>
+                            <option data-lead="qualified">Within 1 monthWithin 1 month</option>
+                            <option data-lead="qualified">1 to 3 months</option>
+                            <option data-lead="nurture">3 to 6 months</option>
+                            <option data-lead="disqualified">6+ months or no fixed timeline</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label class="consent"><input type="checkbox" name="consent" required><span>I agree to be contacted about my enquiry and understand that my information will be handled in accordance with the Privacy Policy.</span></label>
+
+                <div class="form-footer">
+                    <button class="submit" type="submit">Submit</button>
+                    <span class="required-note">* Mandatory field</span>
+                </div>
+            </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+       
+
+    </main>
+
+    <!-- FOOTER -->
+    <!-- <footer>
+        <div class="wrap footer-content">
+            <div>© Crown Workspace India</div>
+            <div><span>Factory &amp; Industrial</span> Relocation Solutions</div>
+        </div>
+    </footer> -->
+
+</body>
+
+</html>
+
+ <script>
+    document.getElementById("enquiryForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (!this.checkValidity()) {
+            this.reportValidity();
+            return;
+        }
+
+        // Download the whitepaper PDF
+        const pdfLink = document.createElement("a");
+ pdfLink.href = "pdf/CWS%20Whitepaper%20-%20Refresh%20Relocate%20or%20Remove.pdf";
+         pdfLink.download = "Factory-Relocation.pdf";
+        document.body.appendChild(pdfLink);
+        pdfLink.click();
+        pdfLink.remove();
+
+        // Clear all fields, dropdowns and the consent checkbox
+        this.reset();
+    });
+</script>

@@ -1,0 +1,1378 @@
+
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head> 
+<meta charset="utf-8"> 
+<!-- utf-8 works for most cases --> 
+<meta name="viewport" content="width=device-width"> 
+<!-- Forcing initial-scale shouldn't be necessary --> 
+<meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+<!-- Use the latest (edge) version of IE rendering engine --> 
+<meta name="x-apple-disable-message-reformatting"> 
+<!-- Disable auto-scale in iOS 10 Mail entirely --> 
+<meta name="format-detection" content="telephone=no,address=no,email=no,date=no,url=no"> 
+<!-- Tell iOS not to automatically link certain text strings. --> 
+<meta name="color-scheme" content="light only"> 
+<meta name="supported-color-schemes" content="light only"> 
+
+<link rel="icon" type="image/png" href="Images/salesforce-cloud-favicon.png">
+<meta property="visitor" content="prospect">
+
+
+ 
+
+<title>Scale Growth with Agentforce for Consumer Goods | Salesforce</title>
+ 
+<!-- Globals -->   
+<!-- Module Toggle -->      
+<!-- Module Custom classes -->    
+<!-- BG ----------------------->      
+<!-- Inner -->          
+<!-- <meta class="mktoNumber" id="module-height-302" mktoname="Module Outlook Height" default="302" mktoModuleScope="true" /> -->        
+<!-- Column ----------------------->     
+<!-- Spacers -----------------------> 
+<!-- top -->            
+<!-- left -->      
+<!-- right -->      
+<!-- bottom -->              
+<!-- Inner --> 
+<!-- right -->  
+<!-- left -->   
+<!-- top -->     
+<!-- bottom -->      
+<!-- Outlook --> 
+<!-- left -->   
+<!-- End Spacers -----------------------> 
+<!-- Title -----------------------> 
+<!-- font size -->       
+<!-- line height -->        
+<!-- letter spacing -->    
+<!-- Font weights -->  
+<!-- color -->      
+<!-- Alignment -->   
+<!-- End Title -----------------------> 
+<!-- Title 1 -----------------------> 
+<!-- font size -->  
+<!-- line height -->  
+<!-- letter spacing -->  
+<!-- Font weights -->  
+<!-- color -->  
+<!-- Alignment -->  
+<!-- End Title -----------------------> 
+<!-- Body -----------------------> 
+<!-- font size -->     
+<!-- line height -->       
+<!-- letter spacing -->  
+<!-- Font weights -->   
+<!-- color -->       
+<!-- Alignment -->   
+<!-- Spacing -->       
+<!-- End Body -----------------------> 
+<!-- CTA ----------------------->                           
+<!-- End CTA -----------------------> 
+<!-- Footer ----------------------->   
+<!-- Others -->  
+<!-- What it does: Makes background images in 72ppi Outlook render at correct size. --> 
+<!--[if gte mso 9]>
+        <xml>
+            <o:OfficeDocumentSettings>
+                <o:PixelsPerInch>96</o:PixelsPerInch>
+            </o:OfficeDocumentSettings>
+        </xml>
+        <![endif]--> 
+<!-- Web Font / @font-face : BEGIN --> 
+<!-- NOTE: If web fonts are not required, lines 23 - 41 can be safely removed. --> 
+<!-- Desktop Outlook chokes on web font references and defaults to Times New Roman, so we force a safe fallback font. --> 
+<!--[if mso]>
+            <style>
+                * {
+                    font-family: sans-serif !important;
+                }
+                .vml-text-color-white { 
+                    mso-color-alt: auto; 
+                }
+            </style>
+        <![endif]--> 
+<!--[if gte mso 16]>
+        <style>
+            .keep-white {
+                mso-style-textfill-type:gradient;
+                mso-style-textfill-fill-gradientfill-stoplist:"0 \#FFFFFF 0 100000\,100000 \#FFFFFF 0 100000";
+            }
+
+            .mso-gte-16-keep-white {
+                mso-style-textfill-type:gradient;
+                mso-style-textfill-fill-gradientfill-stoplist:"0 \#FFFFFF 0 100000\,100000 \#FFFFFF 0 100000";
+                color: #000000 !important;
+            }
+
+            .vml-text-color-white-gte-mso-16 { 
+                mso-color-alt: auto; 
+            }
+        </style>
+        <![endif]--> 
+<!-- All other clients get the webfont reference; some will render the font and others will silently fail to the fallbacks. More on that here: https://web.archive.org/web/20190717120616/http://stylecampaign.com/blog/2015/02/webfont-support-in-email/ --> 
+<!--[if !mso]><!--> 
+<!-- insert web font reference, eg: <link href='https://fonts.googleapis.com/css?family=Roboto:400,700' rel='stylesheet' type='text/css'> --> 
+<!--<![endif]--> 
+<!-- Web Font / @font-face : END --> 
+<!-- CSS Reset : BEGIN --> 
+<style>
+        /* What it does: Tells the email client that both light and dark styles are provided. A duplicate of meta color-scheme meta tag above. */
+        :root {
+            color-scheme: light only;
+            supported-color-schemes: light only;
+        }
+
+        /* What it does: Remove spaces around the email design added by some email clients. */
+        /* Beware: It can remove the padding / margin and add a background color to the compose a reply window. */
+        html,
+        body {
+            margin: 0 auto !important;
+            padding: 0 !important;
+            height: 100% !important;
+            width: 100% !important;
+        }
+
+        /* What it does: Stops email clients resizing small text. */
+        * {
+            -ms-text-size-adjust: 100%;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        /* What it does: Centers email on Android 4.4 */
+        div[style*="margin: 16px 0"] {
+            margin: 0 !important;
+        }
+
+        /* What it does: forces Samsung Android mail clients to use the entire viewport */
+        #MessageViewBody,
+        #MessageWebViewDiv {
+            width: 100% !important;
+        }
+
+        /* What it does: Stops Outlook from adding extra spacing to tables. */
+        table,
+        td {
+            mso-table-lspace: 0pt !important;
+            mso-table-rspace: 0pt !important;
+        }
+
+        /* What it does: Replaces default bold style. */
+        th {
+            font-weight: normal;
+        }
+
+        /* What it does: Fixes webkit padding issue. */
+        table {
+            border-spacing: 0 !important;
+            border-collapse: collapse !important;
+            table-layout: fixed !important;
+            margin: 0 auto !important;
+        }
+
+        /* What it does: Prevents Windows 10 Mail from underlining links despite inline CSS. Styles for underlined links should be inline. */
+        a {
+            text-decoration: none;
+        }
+
+        /* What it does: Uses a better rendering method when resizing images in IE. */
+        img {
+            -ms-interpolation-mode: bicubic;
+        }
+
+        /* What it does: A work-around for email clients meddling in triggered links. */
+        a[x-apple-data-detectors],
+        /* iOS */
+        .unstyle-auto-detected-links a,
+        .aBn {
+            border-bottom: 0 !important;
+            cursor: default !important;
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+
+        /* What it does: Prevents Gmail from changing the text color in conversation threads. */
+        .im {
+            color: inherit !important;
+        }
+
+        /* What it does: Prevents Gmail from displaying a download button on large, non-linked images. */
+        .a6S {
+            display: none !important;
+            opacity: 0.01 !important;
+        }
+
+        /* If the above doesn't work, add a .g-img class to any image in question. */
+        img.g-img+div {
+            display: none !important;
+        }
+
+        /* What it does: Removes right gutter in Gmail iOS app: https://github.com/TedGoas/Cerberus/issues/89  */
+        /* Create one of these media queries for each additional viewport size you'd like to fix */
+
+        /* iPhone 4, 4S, 5, 5S, 5C, and 5SE */
+        @media only screen and (min-device-width: 320px) and (max-device-width: 374px) {
+            u~div .email-container {
+                min-width: 320px !important;
+            }
+        }
+
+        /* iPhone 6, 6S, 7, 8, and X */
+        @media only screen and (min-device-width: 375px) and (max-device-width: 413px) {
+            u~div .email-container {
+                min-width: 375px !important;
+            }
+        }
+
+        /* iPhone 6+, 7+, and 8+ */
+        @media only screen and (min-device-width: 414px) and (max-device-width: 414px) {
+            u~div .email-container {
+                min-width: 414px !important;
+            }
+        }
+    </style> 
+<!-- CSS Reset : END --> 
+<!-- Progressive Enhancements : BEGIN --> 
+<style>
+        p {
+            margin: 0;
+            padding: 0;
+        }
+
+        @media screen and (max-width: 600px) {
+
+            .email-container {
+                width: 100% !important;
+                margin: auto !important;
+            }
+
+            /* What it does: Forces table cells into full-width rows. */
+            .stack-column,
+            .stack-column-center {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                direction: ltr !important;
+            }
+
+            /* And center justify these ones. */
+            .stack-column-center {
+                text-align: center !important;
+            }
+
+            /* What it does: Generic utility class for centering. Useful for images, buttons, and nested tables. */
+            .center-on-narrow {
+                text-align: center !important;
+                display: block !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                float: none !important;
+            }
+
+            table.center-on-narrow {
+                display: inline-block !important;
+            }
+
+            .em-font-40 {
+                font-weight: 40px !important;
+            }
+
+            .em-valign-top {
+                vertical-align: top !important;
+            }
+
+            .em-f-w {
+                width: 100% !important;
+            }
+
+            .em-py-40 {
+                padding-top: 40px !important;
+                padding-bottom: 40px !important;
+            }
+
+            .em-w-30 {
+                width: 30px !important;
+            }
+
+            .em-w-40 {
+                width: 40px !important;
+            }
+
+            .em-px-40 {
+                padding-left: 40px !important;
+                padding-right: 40px !important;
+            }
+            
+            .em-px-24 {
+                padding-left: 24px !important;
+                padding-right: 24px !important;
+            }
+
+            .em-px-50 {
+                padding-left: 50px !important;
+                padding-right: 50px !important;
+            }
+
+            .em-px-46 {
+                padding-left: 46px !important;
+                padding-right: 46px !important;
+            }
+
+            .em-px-0 {
+                padding-left: 0px !important;
+                padding-right: 0px !important;
+            }
+
+            .em-px-22 {
+                padding-left: 22px !important;
+                padding-right: 22px !important;
+            }
+
+            .em-py-42 {
+                padding-top: 42px !important;
+                padding-bottom: 42px !important;
+            }
+
+            .em-d-inline {
+                display: inline !important;
+            }
+
+            .em-pt-30 {
+                padding-top: 30px !important;
+            }
+
+            .em-pb-20 {
+                padding-bottom: 20px !important;
+            }
+
+            .em-pb-25 {
+                padding-bottom: 25px !important;
+            }
+
+            .em-pb-30 {
+                padding-bottom: 30px !important;
+            }
+
+            .em-pb-32 {
+                padding-bottom: 32px !important;
+            }
+
+            .em-pt-40 {
+                padding-top: 40px !important;
+            }
+
+            .em-pb-40 {
+                padding-bottom: 40px !important;
+            }
+
+            .em-align-left {
+                text-align: left !important;
+            }
+
+            .em-d-none {
+                display: none !important;
+            }
+
+            .em-img-center img {
+                margin: 0 auto;
+            }
+
+            .em-pl-35 {
+                padding-left: 35px;
+            }
+
+            .em-pl-30 {
+                padding-left: 30px;
+            }
+
+            .em-pl-50 {
+                padding-left: 50px;
+            }
+
+            .em-pr-10 {
+                padding-right: 10px !important;
+            }
+
+            .em-pr-20 {
+                padding-right: 20px !important;
+            }
+
+            .em-pr-30 {
+                padding-right: 30px !important;
+            }
+
+            .em-pr-40 {
+                padding-right: 40px !important;
+            }
+
+            .em-align-center {
+                text-align: center !important;
+            }
+
+            .em-center {
+                text-align: center !important;
+            }
+
+            .em-pt-10 {
+                padding-top: 10px !important;
+            }
+
+
+            .em-pt-20 {
+                padding-top: 20px !important;
+            }
+
+            .em-pt-22 {
+                padding-top: 22px !important;
+            }
+
+            .em-pt-30 {
+                padding-top: 30px !important;
+            }
+
+            .em-px-75 {
+                padding-left: 75px !important;
+                padding-right: 75px !important;
+            }
+
+            .em-pl-40 {
+                padding-left: 40px !important;
+            }
+
+            .mobile-width {
+                width: 100% !important;
+            }
+
+            .mobile-width img {
+                width: 100% !important;
+            }
+
+            .em-hide {
+                display: none !important;
+            }
+
+            .em-w-310 {
+                width: 310px !important;
+                max-width: 100% !important;
+            }
+
+            .em-w-170 {
+                width: 150px !important;
+                max-width: 100% !important;
+            }
+
+            .em-w-60 {
+                width: 40px !important;
+                max-width: 100% !important;
+            }
+
+            .em-f12 {
+                font-size: 12px !important;
+                line-height: 16px !important;
+            }
+
+            .em-pt-0 {
+                padding-top: 0 !important;
+            }
+
+            .em-pt-232 {
+                padding-top: 232px !important;
+            }
+
+            .em-pl-16 {
+                padding-left: 16px !important;
+            }
+
+            .em-pr-19 {
+                padding-right: 19px !important;
+            }
+
+            .em-px-20 {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+
+            .em-px-30 {
+                padding-left: 30px !important;
+                padding-right: 30px !important;
+            }
+
+            .em-px-34 {
+                padding-left: 34px !important;
+                padding-right: 34px !important;
+            }
+
+            .em-px-50-v2 {
+                padding-left: 50px !important;
+                padding-right: 50px !important;
+            }
+
+            .em-px-40-v2 {
+                padding-left: 40px !important;
+                padding-right: 40px !important;
+            }
+
+            .em-w-20 {
+                width: 20px !important;
+                max-width: 20px !important;
+            }
+
+            .em-w-181 {
+                width: 181px !important;
+                max-width: 181px !important;
+            }
+
+            .em-pl-0 {
+                padding-left: 0 !important;
+            }
+
+            .em-pl-188 {
+                padding-left: 188px !important;
+            }
+
+            /* text scale */
+            .em-text-scale-12-14,
+            .em-text-scale-12-14-text .text {
+                font-size: 12px !important;
+                line-height: 14px !important;
+            }
+
+            .em-text-scale-14-14 {
+                font-size: 14px !important;
+                line-height: 14px !important;
+            }
+
+            .em-text-scale-16-18 {
+                font-size: 16px !important;
+                line-height: 18px !important;
+            }
+
+            .em-text-scale-16-20 {
+                font-size: 16px !important;
+                line-height: 20px !important;
+            }
+
+            .em-text-scale-12-16 {
+                font-size: 12px !important;
+                line-height: 16px !important;
+            }
+
+            .em-text-scale-30-32 {
+                font-size: 30px !important;
+                line-height: 32px !important;
+            }
+
+            .em-text-scale-30-32-n1p2 {
+                font-size: 30px !important;
+                line-height: 32px !important;
+                letter-spacing: -1.2px !important;
+            }
+
+            .em-text-scale-22-24-0 {
+                font-size: 22px !important;
+                line-height: 24px !important;
+                letter-spacing: 0px !important;
+            }
+
+            .em-text-scale-18-18-0 {
+                font-size: 18px !important;
+                line-height: 18px !important;
+                letter-spacing: 0px !important;
+            }
+
+            .em-text-scale-15-20 {
+                font-size: 15px !important;
+                line-height: 20px !important;
+            }
+
+            .em-text-scale-20-22-0 {
+                font-size: 20px !important;
+                line-height: 22px !important;
+                letter-spacing: 0px !important;
+            }
+
+            .em-text-scale-28-30-n1p1 {
+                font-size: 28px !important;
+                line-height: 30px !important;
+                letter-spacing: -1.12px !important;
+            }
+
+            .em-text-scale-28-28-n1p1 {
+                font-size: 28px !important;
+                line-height: 28px !important;
+                letter-spacing: -1.12px !important;
+            }
+
+            .em-d-block {
+                display: block !important;
+            }
+
+            /* element module-bg-img-1 mobile bg image */
+            .module-bg-img-1 {
+                background-image: url('https://pages.lenovo.com/rs/183-WCT-620/images/25-LENOW-924-E2-Group-14678-cropped@2x.png') !important;
+                background-repeat: no-repeat !important;
+                background-size: cover !important;
+                background-position: left !important;
+            }
+
+            /* element module-bg-img-2 mobile bg image */
+            .module-bg-img-2 {
+                background-image: url('https://pages.lenovo.com/rs/183-WCT-620/images/25-LENOW-210-E1-CTA-Mobile@2x.png') !important;
+                background-repeat: no-repeat !important;
+                background-size: cover !important;
+                background-position: left !important;
+            }
+
+            /* element module-bg-img-3 mobile bg image */
+            .module-bg-img-3 {
+                background-image: url('https://pages.lenovo.com/rs/183-WCT-620/images/25-LENO-210-E1-Dark-Hero-Overview-Desktop@2x.png') !important;
+                background-repeat: no-repeat !important;
+                background-size: cover !important;
+                background-position: left !important;
+            }
+
+            /* element module-bg-img-4 mobile bg image */
+            .module-bg-img-4 {
+                background-image: url('https://pages.lenovo.com/rs/183-WCT-620/images/25-LENOW-210-E1-CTA-Mobile@2x.png') !important;
+                background-repeat: no-repeat !important;
+                background-size: cover !important;
+                background-position: left !important;
+            }
+
+            .bg-pos-n10 .module-bg-img-1,
+            .bg-pos-n10 .module-bg-img-3 {
+                background-position: -10px !important;
+            }
+
+            .em-float-unset {
+                float: unset !important;
+            }
+
+            .em-w-auto {
+                width: auto !important;
+            }
+
+            .em-h-40 {
+                height: 40px !important;
+                max-height: 40px !important;
+            }
+
+            .em-float-right-table table.em-w-181 {
+            	float: right !important;
+            }
+
+            .em-bg-pos-right .module-bg-img-1,
+            .em-bg-pos-right .module-bg-img-2,
+            .em-bg-pos-right .module-bg-img-3,
+            .em-bg-pos-right .module-bg-img-4 {
+                background-position: right !important;
+            }
+
+            .em-top-spacer-60 .top-spacer {
+                height: 60px !important;
+                max-height: 60px !important;
+                min-height: 60px !important;
+            }
+
+            .em-top-spacer-65 .top-spacer {
+                height: 65px !important;
+                max-height: 65px !important;
+                min-height: 65px !important;
+            }
+
+            .em-bot-spacer-57 .bot-spacer {
+                height: 57px !important;
+                max-height: 57px !important;
+                min-height: 57px !important;
+            }
+        }
+    </style> 
+<!-- Dark Mode Styles : END --> 
+<style>
+        /* Dark Mode Styles : BEGIN */
+        @media (prefers-color-scheme: dark) {
+
+            .dmBgColor_4D144A,
+            [data-ogsb] .dmBgColor_4D144A,
+            [data-ogsc] .dmBgColor_4D144A {
+                background: #4D144A !important;
+            }
+
+            .dmBgColor_1E0013,
+            [data-ogsb] .dmBgColor_1E0013,
+            [data-ogsc] .dmBgColor_1E0013 {
+                /* background: #1E0013 !important; */
+            }
+
+            .dmBgColor_E1251B,
+            [data-ogsb] .dmBgColor_E1251B,
+            [data-ogsc] .dmBgColor_E1251B {
+                background: #E1251B !important;
+            }
+
+            [data-ogsb] .dmBgColor_7A126B,
+            [data-ogsc] .dmBgColor_7A126B,
+            .dmBgColor_7A126B {
+                background: #7A126B !important;
+            }
+
+            [data-ogsc] .dmBgColor_000000,
+            [data-ogsb] .dmBgColor_000000,
+            .dmBgColor_000000 {
+                background: #c9d0f0  !important;
+            }
+
+            .dmBgColor_C9D0F0,
+            [data-ogsb] .dmBgColor_C9D0F0,
+            [data-ogsc] .dmBgColor_C9D0F0 {
+                background: #C9D0F0 !important;
+            }
+
+            .dm-d-none {
+                display: none !important;
+            }
+
+            .dm-d-block {
+                display: block !important;
+            }
+
+            .dm-d-tr {
+                display: table-row !important;
+            }
+
+            [data-ogsc] .dmTxtColor_FFFFFF,
+            .dmTxtColor_FFFFFF,
+            [data-ogsc] .dmTxtColor_FFFFFF_p p,
+            .dmTxtColor_FFFFFF_p p,
+            [data-ogsc] .dmTxtColor_FFFFFF_sp span,
+            .dmTxtColor_FFFFFF_sp span,
+            [data-ogsc] .dmTxtColor_FFFFFF_td td,
+            .dmTxtColor_FFFFFF_td td,
+            [data-ogsc] .dmTxtColor_FFFFFF_a a,
+            .dmTxtColor_FFFFFF_a a,
+            [data-ogsc] .dmTxtColor_FFFFFF_st strong,
+            .dmTxtColor_FFFFFF_st strong {
+                color: black !important;
+            }
+
+            [data-ogsc] .dmTxtColor_4D144A,
+            .dmTxtColor_4D144A,
+            [data-ogsc] .dmTxtColor_4D144A_a a,
+            .dmTxtColor_4D144A_a a {
+                color: #4D144A !important;
+            }
+
+            [data-ogsc] .dmTxtColor_F1E1ED,
+            .dmTxtColor_F1E1ED {
+                color: #F1E1ED !important;
+            }
+
+            [data-ogsc] .dmTxtColor_D9C1D8,
+            .dmTxtColor_D9C1D8 {
+                color: #D9C1D8 !important;
+            }
+
+            .dmBorderColor_C9D0F0,
+            [data-ogsb] .dmBorderColor_C9D0F0,
+            [data-ogsc] .dmBorderColor_C9D0F0 {
+                border-color: #C9D0F0 !important;
+            }
+
+            .dmBorderColor_E1251B,
+            [data-ogsb] .dmBorderColor_E1251B,
+            [data-ogsc] .dmBorderColor_E1251B {
+                border-color: #E1251B !important;
+            } 
+
+            .dmBorderColor_F1E1ED,
+            [data-ogsb] .dmBorderColor_F1E1ED,
+            [data-ogsc] .dmBorderColor_F1E1ED {
+                border-color: #F1E1ED !important;
+            } 
+
+            .dm-pb-0 {
+                padding-bottom: 0 !important;
+            }
+
+            /* element module-bg-img-4 dark bg image */
+            [data-ogsb] .module-bg-img-4,
+            .module-bg-img-4 {
+                /* background-image: url('https://pages.lenovo.com/rs/183-WCT-620/images/25-LENOW-957-E1-DM-CTA-Desktop@2x.png') !important; */
+                background-repeat: no-repeat !important;
+                background-size: cover !important;
+                background-position: left !important;
+            }
+
+            /* Light mode */
+.point-text {
+  color: #000000;
+}
+
+/* Dark mode fix */
+@media (prefers-color-scheme: dark) {
+  .point-text {
+    color: black !important;
+  }
+}
+
+        }
+    </style> 
+
+<script>
+(window.BOOMR_mq=window.BOOMR_mq||[]).push(["addVar",{"rua.upush":"false","rua.cpush":"false","rua.upre":"false","rua.cpre":"false","rua.uprl":"false","rua.cprl":"false","rua.cprf":"false","rua.trans":"SJ-cfb26c05-5d10-44d5-b9e0-6ec71d048bc0","rua.cook":"true","rua.ims":"false","rua.ufprl":"false","rua.cfprl":"false","rua.isuxp":"false","rua.texp":"norulematch","rua.ceh":"false","rua.ueh":"false","rua.ieh.st":"0"}]);</script>
+                              <script>!function(e){var n="https://s.go-mpulse.net/boomerang/";if("True"=="True")e.BOOMR_config=e.BOOMR_config||{},e.BOOMR_config.PageParams=e.BOOMR_config.PageParams||{},e.BOOMR_config.PageParams.pci=!0,n="https://s2.go-mpulse.net/boomerang/";if(window.BOOMR_API_key="EQEGX-LNQ3B-KQXLH-XW299-8VLVD",function(){function e(){if(!o){var e=document.createElement("script");e.id="boomr-scr-as",e.src=window.BOOMR.url,e.async=!0,i.parentNode.appendChild(e),o=!0}}function t(e){o=!0;var n,t,a,r,d=document,O=window;if(window.BOOMR.snippetMethod=e?"if":"i",t=function(e,n){var t=d.createElement("script");t.id=n||"boomr-if-as",t.src=window.BOOMR.url,BOOMR_lstart=(new Date).getTime(),e=e||d.body,e.appendChild(t)},!window.addEventListener&&window.attachEvent&&navigator.userAgent.match(/MSIE [67]\./))return window.BOOMR.snippetMethod="s",void t(i.parentNode,"boomr-async");a=document.createElement("IFRAME"),a.src="about:blank",a.title="",a.role="presentation",a.loading="e
+ ager",r=(a.frameElement||a).style,r.width=0,r.height=0,r.border=0,r.display="none",i.parentNode.appendChild(a);try{O=a.contentWindow,d=O.document.open()}catch(_){n=document.domain,a.src="javascript:var d=document.open();d.domain='"+n+"';void(0);",O=a.contentWindow,d=O.document.open()}if(n)d._boomrl=function(){this.domain=n,t()},d.write("<bo"+"dy onload='document._boomrl();'>");else if(O._boomrl=function(){t()},O.addEventListener)O.addEventListener("load",O._boomrl,!1);else if(O.attachEvent)O.attachEvent("onload",O._boomrl);d.close()}function a(e){window.BOOMR_onload=e&&e.timeStamp||(new Date).getTime()}if(!window.BOOMR||!window.BOOMR.version&&!window.BOOMR.snippetExecuted){window.BOOMR=window.BOOMR||{},window.BOOMR.snippetStart=(new Date).getTime(),window.BOOMR.snippetExecuted=!0,window.BOOMR.snippetVersion=12,window.BOOMR.url=n+"EQEGX-LNQ3B-KQXLH-XW299-8VLVD";var i=document.currentScript||document.getElementsByTagName("script")[0],o=!1,r=document.createElement("link");if(r.relList&
+ &"function"==typeof r.relList.supports&&r.relList.supports("preload")&&"as"in r)window.BOOMR.snippetMethod="p",r.href=window.BOOMR.url,r.rel="preload",r.as="script",r.addEventListener("load",e),r.addEventListener("error",function(){t(!0)}),setTimeout(function(){if(!o)t(!0)},3e3),BOOMR_lstart=(new Date).getTime(),i.parentNode.appendChild(r);else t(!1);if(window.addEventListener)window.addEventListener("load",a,!1);else if(window.attachEvent)window.attachEvent("onload",a)}}(),"".length>0)if(e&&"performance"in e&&e.performance&&"function"==typeof e.performance.setResourceTimingBufferSize)e.performance.setResourceTimingBufferSize();!function(){if(BOOMR=e.BOOMR||{},BOOMR.plugins=BOOMR.plugins||{},!BOOMR.plugins.AK){var n="false"=="true"?1:0,t="cookiepresent",a="aedaqjqx266ro2piurfa-f-a9dab84ee-clientnsv4-s.akamaihd.net",i="false"=="true"?2:1,o={"ak.v":"39","ak.cp":"1575457","ak.ai":parseInt("456267",10),"ak.ol":"0","ak.cr":84,"ak.ipv":4,"ak.proto":"h2","ak.rid":"2ddbc964","ak.r":48803,"a
+ k.a2":n,"ak.m":"x","ak.n":"essl","ak.bpcip":"1.6.8.0","ak.cport":56043,"ak.gh":"23.40.189.79","ak.quicv":"","ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"","ak.t":"1776854090","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ==hhG7HXbR64B7zvk3PyhYTSZFb86tA6ClJnlTt87LmWDHfg3B0uf2ICh/uMMC1r+1sJPpSAAn1cp4J+SS7EsNPDavi5DYBFHnN+SdRArRXe4A/yy0O6SY0edWMlXne5IZoVIfN/1kVdjH2+cXAfI5C9cdN6P8oxJOdFcaq3FE5ttSns4ROMMU3f8T7yW2EkD62/FqSWac2LKNHp2rWDaQuVl9EGboKro23mUfyd+UOnZkiSlgRL81cUyH0kLJve+jR4L239pcopDFguEjweBcHN0d/81i350kU+7bpdiPLe5MNuaDo7gkVTvtY7LxuCY1FLTLyONX9ns4axV1EHXA87ehKLrYxul95NomiPCV4kEx21gRiBnS4oSze1cQF1GNNLy9fNnJpwcNvsa85VnYSsQhMA5kcjFoTqWscLzePb4=","ak.pv":"3307","ak.dpoabenc":"","ak.tf":i};if(""!==t)o["ak.ruds"]=t;var r={i:!1,av:function(n){var t="http.initiator";if(n&&(!n[t]||"spa_hard"===n[t]))o["ak.feo"]=void 0!==e.aFeoApplied?1:0,BOOMR.addVar(o)},rv:function(){var e=["ak.bpcip","ak.cport","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","ak.quicv","ak
+ .tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];BOOMR.removeVar(e)}};BOOMR.plugins.AK={akVars:o,akDNSPreFetchDomain:a,init:function(){if(!r.i){var e=BOOMR.subscribe;e("before_beacon",r.av,null,null),e("onbeacon",r.rv,null,null),r.i=!0}return this},is_complete:function(){return!0}}}}()}(window);</script></head> 
+<body width="100%" style="margin: 0; padding: 0 !important; mso-line-height-rule: exactly; background-color: #F7F7F7;" class="email-bg"> 
+<center role="article" aria-roledescription="email" lang="en" style="width: 100%; background-color: #F7F7F7;" class="email-bg"> 
+<!--[if mso | IE]>
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #F7F7F7;" class="email-bg">
+            <tr>
+            <td>
+            <![endif]--> 
+<!-- Email Body : BEGIN --> 
+<table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="800" style="margin: auto;" class="email-container mktoContainer" bgcolor="#ffffff" id="mktoContainer">
+
+</tr>
+
+
+
+<tr class="mktoModule dm-d-none" id="mod-92745-38462-105830d3294e1-82f1-4479-855d-5550d01555a4"> 
+<td class="em-px-50 em-px-46" align="center" bgcolor="#FFFFFF" data-bgcolor="#FFFFFF" style="
+            padding-left: 0px; 
+            padding-right: 0px; 
+            padding-top: 26px; 
+            padding-bottom: 26px;
+            "> 
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="min-width: 100%;"> 
+<tbody> 
+<tr> 
+<td align="left" valign="middle"> 
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="float: left;"> 
+<tbody> 
+<tr>
+  <td style="float: left;" valign="middle" align="left" >
+    <div class="mktoImg"
+      id="img-343332fsd-43ddfg345-fd3423188b3c54-8b1d-47de-8c33-1bf5202f2d27"
+      mktolockimgsize="false">
+
+      <a href="https://www.salesforce.com/in/" >
+        <img src="Images/salesforcelogo.png"
+          width="70"
+          alt="Salesforce Logo"
+          style="display:block; height:auto; padding-left: 20px;">
+      </a>
+
+    </div>
+  </td>
+
+  <!-- LINE -->
+ 
+</tr>
+</tbody> 
+</table> </td> 
+<td align="right" valign="middle"> 
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="float: right;"> 
+<tbody> 
+<tr> 
+
+</tr> 
+</tbody> 
+</table> </td> 
+</tr> 
+</tbody> 
+</table> </td> 
+</tr>
+
+
+
+
+<tr class="mktoModule" id="mod-234-3434df45-df34df45"> 
+<td style="
+        background-color: #ffffff;
+        padding-top: 10px;
+        padding-right: 30px;
+        padding-bottom: 10px;
+        padding-left: 30px;
+        " class="em-px-50 em-pt-40 em-pb-20 dmBgColor_000000 dmTxtColor_FFFFFF_sp dmTxtColor_FFFFFF_a dmTxtColor_FFFFFF_p dmTxtColor_FFFFFF_st dmTxtColor_FFFFFF_a em-px-46"> 
+<table style="min-width: 100%;" role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"> 
+<tbody> 
+<tr> 
+<td align="left" class="mktoText" id="txt-ioalos-dl2" style="
+                            font-family: Inter var, sans-serif; 
+                            font-size: 40px;
+                            line-height: 1.2;
+                            color: #032d60;
+                            letter-spacing: 0px;
+                            font-weight: normal;
+                            padding-bottom: 20px;
+                            padding-top: 6px;
+                            padding-left:0px;
+                            padding-right:0px;
+                            "><span><b>Scale profitable growth with Agentforce 360 for Consumer Goods</b> </span></td> 
+
+                            
+
+
+                            
+</tr> 
+
+<tr> 
+<td align="left" class="mktoText" id="txt-ioalos-dl2" style="
+                            font-family: Inter var, sans-serif; 
+                            font-size: 20px;
+                            line-height: 1.2;
+                            color: #032d60;
+                            letter-spacing: 0px;
+                            font-weight: normal;
+                            padding-bottom: 20px;
+                            padding-top: 6px;
+                            "><span><b>Connect marketing, trade, and field teams on a single platform to outpace the market and expand margins.
+</b> </span></td> 
+
+                            
+
+                            <tr>
+    <td align="center" valign="middle" width="100%">
+        <a  target="_blank" style="text-decoration:none;">
+            <img
+                src="Images/banner.png"
+                alt="Salesforce Banner"
+                width="500"
+                style="
+                    display:block;
+                    width:500px;
+                    max-width:100%;
+                    height:auto;
+                    border:0;
+                    margin:0 auto;
+                   
+                ">
+        </a>
+    </td>
+</tr>
+
+
+                            
+</tr>
+
+</tbody> 
+
+</table> 
+
+
+
+
+<tbody> 
+
+    
+ 
+
+<tr> 
+<td align="left" class="mktoText" id="txt-ioalos-dl2" style="
+                            font-family: Inter var, sans-serif; 
+                            font-size: 18px;
+                            line-height: 1.55556;
+                            color: #000000;
+                            letter-spacing: 0px;
+                            font-weight: normal;
+                            padding-bottom: 20px;
+                            padding-left: 30px;
+                            padding-right: 30px;
+                            padding-top:20px;
+                            ">
+Drive results with specialized AI agents. Optimize ad spend in minutes and land perfect assortments with data-driven precision. Empower field reps with visit assistants and resolve service issues autonomously. Turn every HQ plan into in-store reality .
+</tr> 
+
+
+
+
+
+
+<!-- BANNER IMAGE -->
+
+
+
+<!-- CHECKLIST -->
+<tr>
+    <td align="left" valign="top" width="100%" style="padding-left:30px; padding-right:30px;">
+
+        <table
+            width="auto"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            role="presentation"
+            align="left"
+            style="margin:0 auto;"
+        >
+
+            <!-- 1 -->
+            <tr>
+                <td
+                    width="50"
+                    valign="top"
+                    align="center"
+                    style="padding-left:0;"
+                >
+                    <div style="
+                        width:32px;
+                        height:32px;
+                        background:#eef7ff;
+                        border-radius:50%;
+                        text-align:center;
+                        line-height:32px;
+                        color:#0b4f8a;
+                        font-size:18px;
+                    ">
+                        ✓
+                    </div>
+                </td>
+
+                <td
+                    valign="middle"
+                    style="
+                        padding-left:2px;
+                        padding-right:30px;
+                        padding-top:5px;
+                        padding-bottom:5px;
+                        font-family:Arial, Helvetica, sans-serif;
+                        font-size:18px;
+                        line-height:1.5;
+                        color:#181818;
+                    "
+                >
+                    Optimize marketing spend in seconds
+                </td>
+            </tr>
+
+
+            <!-- 2 -->
+            <tr>
+                <td
+                    width="50"
+                    valign="top"
+                    align="center"
+                    style="padding-left:0;"
+                >
+                    <div style="
+                        width:32px;
+                        height:32px;
+                        background:#eef7ff;
+                        border-radius:50%;
+                        text-align:center;
+                        line-height:32px;
+                        color:#0b4f8a;
+                        font-size:18px;
+                    ">
+                        ✓
+                    </div>
+                </td>
+
+                <td
+                    valign="middle"
+                    style="
+                        padding-left:2px;
+                        padding-right:30px;
+                        padding-top:5px;
+                        padding-bottom:5px;
+                        font-family:Arial, Helvetica, sans-serif;
+                        font-size:18px;
+                        line-height:1.5;
+                        color:#181818;
+                    "
+                >
+                    Improve key account planning accuracy
+                </td>
+            </tr>
+
+
+            <!-- 3 -->
+            <tr>
+                <td
+                    width="50"
+                    valign="top"
+                    align="center"
+                    style="padding-left:0;"
+                >
+                    <div style="
+                        width:32px;
+                        height:32px;
+                        background:#eef7ff;
+                        border-radius:50%;
+                        text-align:center;
+                        line-height:32px;
+                        color:#0b4f8a;
+                        font-size:18px;
+                    ">
+                        ✓
+                    </div>
+                </td>
+
+                <td
+                    valign="middle"
+                    style="
+                        padding-left:2px;
+                        padding-right:30px;
+                        padding-top:5px;
+                        padding-bottom:5px;
+                        font-family:Arial, Helvetica, sans-serif;
+                        font-size:18px;
+                        line-height:1.5;
+                        color:#181818;
+                    "
+                >
+                    Maximize field rep store productivity
+                </td>
+            </tr>
+
+
+            <!-- 4 -->
+            <tr>
+                <td
+                    width="50"
+                    valign="top"
+                    align="center"
+                    style="padding-left:0;"
+                >
+                    <div style="
+                        width:32px;
+                        height:32px;
+                        background:#eef7ff;
+                        border-radius:50%;
+                        text-align:center;
+                        line-height:32px;
+                        color:#0b4f8a;
+                        font-size:18px;
+                    ">
+                        ✓
+                    </div>
+                </td>
+
+                <td
+                    valign="middle"
+                    style="
+                        padding-left:2px;
+                        padding-right:30px;
+                        padding-top:5px;
+                        padding-bottom:5px;
+                        font-family:Arial, Helvetica, sans-serif;
+                        font-size:18px;
+                        line-height:1.5;
+                        color:#181818;
+                    "
+                >
+                    Automate repetitive service tasks
+                </td>
+            </tr>
+
+        </table>
+
+    </td>
+</tr>
+
+
+<!-- QUESTIONS -->
+<tr>
+    <td
+        align="left"
+        class="mktoText"
+        id="txt-ioalos-dl2"
+        style="
+            font-family:Arial, Helvetica, sans-serif;
+            font-size:18px;
+            line-height:1.55556;
+            color:#000000;
+            letter-spacing:0px;
+            font-weight:normal;
+            padding-bottom:20px;
+            padding-top:20px;
+            padding-left:30px;
+            padding-right:30px;
+        "
+    >
+        Questions? Call us at <strong>1-800-667-6389</strong>
+    </td>
+</tr>
+
+
+<!-- SUBMIT BUTTON -->
+<tr>
+    <td
+        align="center"
+        style="
+            padding:25px 30px 30px 30px;
+            background-color:#ffffff;
+        "
+    >
+
+        <table
+            role="presentation"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            align="center"
+            style="margin:0 auto;"
+        >
+            <tr>
+                <td
+                    align="center"
+                    bgcolor="#0176d3"
+                    style="
+                        border-radius:4px;
+                        background-color:#0176d3;
+                    "
+                >
+                    <a
+                        href="/lp.html"
+                        target="_blank"
+                        style="
+                            display:inline-block;
+                            padding:14px 45px;
+                            font-family:Arial, Helvetica, sans-serif;
+                            font-size:18px;
+                            line-height:22px;
+                            font-weight:700;
+                            color:#ffffff;
+                            text-decoration:none;
+                            border-radius:4px;
+                            background-color:#0176d3;
+                        "
+                    >
+                        Submit
+                    </a>
+                </td>
+            </tr>
+        </table>
+
+    </td>
+</tr>
+
+
+
+</tbody> 
+
+</table>
+<!-- ========================================= -->
+<!-- PRODUCT TABS + CONTENT -->
+<!-- TOTAL WIDTH = 800px -->
+<!-- ========================================= -->
+
+
+
+
+
+
+
+</td> 
+</tr>
+
+
+</table> 
+<!--[if mso | IE]>
+        </td>
+        </tr>
+        </table>
+        <![endif]--> 
+</center>  
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"rayId":"96b3bb585e710454","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"version":"2025.7.0","token":"271854501d8743cfb7cc749ee8f2dde0"}' crossorigin="anonymous"></script>
+<script type="text/javascript"  src="/OEv_x/JpK/Rmt1/qa/_cPy6t/iEb3Nh3Vk7YrfL9Eaa/eVAlAg/EE4Z/SzAzJAIC"></script>
+
+<script>
+
+function showProduct(product) {
+
+    var image = document.getElementById("productImage");
+
+    var salesTab = document.getElementById("salesTab");
+    var slackTab = document.getElementById("slackTab");
+    var tableauTab = document.getElementById("tableauTab");
+
+    var salesTitle = document.getElementById("salesTitle");
+    var slackTitle = document.getElementById("slackTitle");
+    var tableauTitle = document.getElementById("tableauTitle");
+
+    var salesContent = document.getElementById("salesContent");
+    var slackContent = document.getElementById("slackContent");
+    var tableauContent = document.getElementById("tableauContent");
+
+
+    /* =====================================
+       RESET
+    ===================================== */
+
+    salesTab.style.borderLeft = "4px solid transparent";
+    slackTab.style.borderLeft = "4px solid transparent";
+    tableauTab.style.borderLeft = "4px solid transparent";
+
+    salesTitle.style.color = "#032d60";
+    slackTitle.style.color = "#032d60";
+    tableauTitle.style.color = "#032d60";
+
+    salesContent.style.display = "none";
+    slackContent.style.display = "none";
+    tableauContent.style.display = "none";
+
+
+    /* =====================================
+       SALES CLOUD
+    ===================================== */
+
+    if (product === "sales") {
+
+        image.src = "Images/sales-cloud.png";
+        image.alt = "Sales Cloud";
+
+        salesTab.style.borderLeft = "4px solid #0176d3";
+        salesTitle.style.color = "#0176d3";
+        salesContent.style.display = "block";
+    }
+
+
+    /* =====================================
+       SLACK
+    ===================================== */
+
+    else if (product === "slack") {
+
+        image.src = "Images/slack.png";
+        image.alt = "Slack";
+
+        slackTab.style.borderLeft = "4px solid #0176d3";
+        slackTitle.style.color = "#0176d3";
+        slackContent.style.display = "block";
+    }
+
+
+    /* =====================================
+       TABLEAU
+    ===================================== */
+
+    else if (product === "tableau") {
+
+        image.src = "Images/tableau.png";
+        image.alt = "Tableau";
+
+        tableauTab.style.borderLeft = "4px solid #0176d3";
+        tableauTitle.style.color = "#0176d3";
+        tableauContent.style.display = "block";
+    }
+
+}
+
+
+/* DEFAULT */
+window.onload = function () {
+    showProduct("sales");
+};
+
+</script>
+</body>
+</html>

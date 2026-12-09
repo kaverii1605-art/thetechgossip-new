@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="https://www.bigmarker.com/favicon.ico">
+<title>Exterro - Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #f26f38;
+    --orange-dark: #d85a26;
+    --blue: #0d9cf5;
+    --ink: #111;
+    --muted: #666;
+    --line: #dcdcdc;
+    --panel: #1a1e26;
+    --teal: #14b1b9;
+    /* fluid scale: min, preferred, max */
+    --pad: clamp(14px, 2.2vw, 40px);
+    --fs-body: clamp(16px, 1.15vw + 10px, 22px);
+    --fs-h1: clamp(30px, 3.2vw + 12px, 64px);
+    --fs-h2: clamp(24px, 1.2vw + 14px, 34px);
+    --fs-label: clamp(17px, .6vw + 12px, 23px);
+    --field-h: clamp(52px, 2vw + 34px, 66px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Lato", "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  img, svg, video, iframe { max-width: 100%; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: linear-gradient(115deg, #5b0044 0%, #2c0a22 30%, #0c0006 60%, #000 100%);
+    margin: 0px 22px 0;
+     padding: 0 30px 50px;
+    border-radius: 0 0 clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px);
+    position: relative;
+    overflow: hidden;
+}
+  .hero::before, .hero::after {
+    content: ""; position: absolute; top: 0; height: 100%;
+    background: rgba(255,255,255,.04);
+    transform: skewX(-30deg);
+    pointer-events: none;
+  }
+  .hero::before { left: 38%; width: 18%; }
+  .hero::after  { left: 72%; width: 14%; }
+  .hero-inner { max-width: 1840px; margin: 0 auto; position: relative; z-index: 1; }
+
+  .topbar {
+    background: #fff;
+    border-radius: 0 0 16px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px;
+     padding:16px 24px 16px 24px;
+  }
+  .logo {
+    font-size: clamp(32px, 2.6vw + 12px, 54px);
+    font-weight: 400; letter-spacing: -1px;
+    color: #2b2b2b; line-height: 1; text-decoration: none; white-space: nowrap;
+  }
+  .logo span { color: var(--orange); }
+  .logo sup { font-size: .17em; vertical-align: top; position: relative; top: .5em; }
+
+  .logo img {
+  width: 120px;
+  height: auto;
+  display: block;
+}
+  .btn {
+    background: #F26C38;
+    padding: 14px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: none;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--orange-dark); }
+  .btn:focus-visible, .play:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--blue); outline-offset: 2px;
+  }
+
+  .video {
+    background: var(--panel);
+    border-radius: 14px 14px 0 0;
+    margin-top: clamp(24px, 3.5vw, 48px);
+    aspect-ratio: 16 / 7.2;
+    min-height: 200px;
+    display: grid; place-items: center;
+    overflow: hidden;
+  }
+  .play {
+    width: clamp(64px, 6vw, 120px); height: clamp(64px, 6vw, 120px);
+    border-radius: 50%;
+    border: 0; background: var(--blue); cursor: pointer;
+    display: grid; place-items: center;
+    transition: transform .15s;
+  }
+  .play:hover { transform: scale(1.06); }
+  .play svg { width: 40%; height: 40%; margin-left: 6%; fill: #fff; }
+  .video-msg {
+    display: none; color: #cfd6e2; text-align: center; padding: 24px;
+    font-size: var(--fs-body); margin: 0;
+  }
+  .video.playing .play { display: none; }
+  .video.playing .video-msg { display: block; }
+
+  /* ---------- Main ---------- */
+  .wrap {
+   max-width: 1560px;
+margin: 0 auto;
+padding: 50px 30px 100px 30px;
+display: grid;
+grid-template-columns: 1.2fr 1fr;
+gap: 30px;
+align-items: start;
+  }
+  .kicker { font-weight: 700; font-size:13px; text-transform: uppercase; margin: 0 0 10px; }
+  h1 {
+    font-size:45px; line-height: 1.1; font-weight: 900;
+    padding-bottom: 16px; letter-spacing: -.02em;
+    overflow-wrap: break-word; hyphens: auto;
+    margin: 0;
+  }
+  h2 {     font-size: 20px;
+    font-weight: 800;
+    padding: 0 0 24px 0;
+    margin: 0;
+    color: #000000; }
+  .about p, .about li { font-size: 16px; line-height: 1.375em;
+    font-weight: 400;margin: 0 0 1em; max-width: 62ch; }
+  .about ul { list-style: none; padding: 0; margin: 0 0 1em; }
+
+  .presenters { margin-top: clamp(24px, 3vw, 40px); }
+  .presenter { display: flex; gap: clamp(16px, 2.5vw, 36px); align-items: flex-start; margin-bottom: clamp(18px, 2vw, 30px); }
+.avatar {
+  flex: 0 0 80px;
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 400;
+  background: var(--teal);
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+  .presenter > div:last-child { min-width: 0; }
+  .presenter h3 { font-size: 20px; font-weight: 900; margin: 0 0 6px; }
+  .presenter p { font-size: clamp(15px, .6vw + 11px, 24px); font-weight: 700; margin: 0; }
+
+  /* ---------- Form ---------- */
+  .card {
+  position: static;
+  top: 24px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 30px rgb(0 0 0 / 30%);
+  padding: 32px;
+  width: 100%;
+  height: auto;
+}
+  .card h2 { font-size: 28px;
+    color: #000;
+    line-height: 2.2rem;
+    padding: 0 0 30px 0;
+    font-weight: 800; }
+  label { 
+    display: block;
+    padding: 0 0 8px 0;
+    font-size: 16px;
+    color: #000;
+    font-weight: 600;
+   }
+  input, select {
+    width: 100%; height:44px; padding: 0 clamp(14px, 1.4vw, 22px);
+    font: 400 16px "Lato", Arial, sans-serif;
+    border: 1px solid #afa8a8; border-radius: 4px; background: #fff;
+    margin-bottom: 20px;
+  }
+  input:focus, select:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 1px var(--blue); }
+  .field.invalid input, .field.invalid select { border-color: #d93025; }
+  .err { display: none; color: #d93025; font-size: 16px; margin: -16px 0 18px; }
+  .field.invalid .err { display: block; }
+
+  .captcha {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; max-width: 304px; height: 78px; padding: 0 14px;
+    background: #f9f9f9; border: 1px solid #d3d3d3; border-radius: 3px;
+    box-shadow: 0 0 4px rgba(0,0,0,.08);
+    margin-bottom: 28px; font-family: Roboto, Arial, sans-serif; font-size: 15px;
+  }
+  .captcha label { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 400; margin: 0; cursor: pointer; }
+  .captcha input { width: 28px; height: 28px; margin: 0; padding: 0; }
+  .captcha small { color: #555; font-size: 10px; display: block; text-align: center; }
+  .captcha-wrap.invalid .captcha { border-color: #d93025; }
+
+  .card .btn { width: 100%; }
+  .success { display: none; text-align: center; padding: 20px 0; }
+  .success h3 { font-size: 30px; margin: 0 0 10px; }
+  .success p { font-size: 20px; margin: 0; }
+  .card.done form { display: none; }
+  .card.done .success { display: block; }
+
+  /* ---------- Footer ---------- */
+  footer {  padding: 40px var(--pad) 30px; color: var(--muted); font-size:16px; }
+  .powered {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 40px;
+    border: 0;
+    font-weight: 700; color: #333; font-size: 17px;
+  }
+  .powered i {
+    width: 24px; height: 24px; border-radius: 5px; background: var(--blue);
+    color: #fff; font-style: normal; display: grid; place-items: center; font-size: 15px;
+  }
+
+  /* ---------- Breakpoints ---------- */
+  /* Large desktops / TVs */
+  @media (min-width: 1900px) {
+    html { font-size: 112.5%; }
+    .wrap { max-width: 1760px; }
+    .hero-inner { max-width: 2000px; }
+  }
+
+  /* Tablets and below: single column, form first */
+  @media (max-width: 1024px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); }
+    .card { position: static; order: -1; max-height: none; overflow: visible; max-width: 640px; width: 100%; margin: 0 auto; }
+    .video { aspect-ratio: 16 / 9; }
+  }
+
+  /* Phones */
+  @media (max-width: 640px) {
+    .topbar { border-radius: 0 0 12px 12px; }
+    .video { border-radius: 10px 10px 0 0; min-height: 180px; }
+    input, select { margin-bottom: 20px; }
+    .card { border-radius: 12px; }
+  }
+
+  /* Small phones (iPhone SE, Galaxy Fold) */
+  @media (max-width: 380px) {
+    .logo { font-size: 30px; }
+    .btn { padding: .6em 1em; }
+    .presenter { gap: 12px; }
+    .captcha { padding: 0 10px; }
+  }
+
+  /* Short landscape phones: keep the sticky form from trapping the page */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .card { position: static; max-height: none; }
+    .video { min-height: 0; aspect-ratio: 16 / 6; }
+  }
+
+  /* Touch devices: no hover jump */
+  @media (hover: none) { .play:hover { transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .play, .btn { transition: none; }
+  }
+
+  .success {
+  display: none;
+  text-align: center;
+  padding: 30px 0;
+}
+
+.success-tick {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #28a745;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.success h3 {
+  font-size: 30px;
+  margin: 0 0 10px;
+  color: #111;
+}
+
+.card.done form {
+  display: none;
+}
+
+.card.done .success {
+  display: block;
+}
+
+/* =========================
+   BIGMARKER STYLE VIDEO
+========================= */
+
+.video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 7.2;
+    min-height: 300px;
+    margin-top: clamp(24px, 3.5vw, 48px);
+    background: #000;
+    border-radius: 14px 14px 0 0;
+    overflow: hidden;
+}
+
+/* Actual video */
+.video video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    object-fit: contain;
+    background: #000;
+}
+
+/* =========================
+   LOCKED VIDEO SCREEN
+========================= */
+
+.video-lock {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1a1e26;
+}
+
+/* Blue play button before registration */
+.play {
+    width: 80px;
+    height: 80px;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: #0d9cf5;
+
+    display: grid;
+    place-items: center;
+
+    cursor: pointer;
+
+    transition: transform .2s ease, background .2s ease;
+}
+
+.play:hover {
+    transform: scale(1.06);
+    background: #0788d8;
+}
+
+.play svg {
+    width: 42%;
+    height: 42%;
+    margin-left: 6%;
+    fill: #fff;
+}
+
+
+/* =========================
+   UNLOCKED VIDEO
+========================= */
+
+.video.unlocked .video-lock {
+    display: none;
+}
+
+.video.unlocked video {
+    display: block;
+}
+
+
+/* =========================
+   CUSTOM VIDEO CONTROLS
+========================= */
+
+.video-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    z-index: 20;
+
+    background: #30374e;
+
+    padding: 0 18px 10px;
+
+    color: #fff;
+
+    user-select: none;
+}
+
+/* Progress bar */
+
+.video-progress {
+    width: 100%;
+    height: 5px;
+
+    background: #164b6b;
+
+    cursor: pointer;
+
+    margin: 0 0 10px;
+}
+
+.video-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #0da9f5;
+}
+
+
+/* Bottom controls row */
+
+.video-controls-row {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    min-height: 38px;
+}
+
+
+/* Control buttons */
+
+.video-control-btn {
+    width: 34px;
+    height: 34px;
+
+    border: 0;
+    background: transparent;
+
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    padding: 0;
+
+    border-radius: 5px;
+
+    font-size: 18px;
+}
+
+.video-control-btn:hover {
+    background: rgba(255,255,255,.12);
+}
+
+
+/* Play / pause */
+
+.video-main-play {
+    font-size: 22px;
+}
+
+
+/* Rewind / forward */
+
+.video-skip {
+    font-size: 15px;
+    font-weight: 700;
+
+    position: relative;
+}
+
+.video-skip span {
+    position: absolute;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+
+/* Time */
+
+.video-time {
+    font-size: 14px;
+    white-space: nowrap;
+    color: #fff;
+}
+
+
+/* Spacer */
+
+.video-controls-spacer {
+    flex: 1;
+}
+
+
+/* Volume */
+
+.video-volume {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.video-volume input {
+    width: 80px;
+    height: 4px;
+
+    margin: 0;
+    padding: 0;
+
+    cursor: pointer;
+}
+
+
+/* Fullscreen */
+
+.video-fullscreen {
+    font-size: 21px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 640px) {
+
+    .video {
+        aspect-ratio: 16 / 9;
+        min-height: 220px;
+    }
+
+    .video-controls {
+        padding: 0 8px 6px;
+    }
+
+    .video-controls-row {
+        gap: 6px;
+    }
+
+    .video-control-btn {
+        width: 30px;
+        height: 30px;
+    }
+
+    .video-time {
+        font-size: 11px;
+    }
+
+    .video-volume input {
+        width: 50px;
+    }
+}
+
+.powered img {
+    width: 150px;
+    height: auto;
+    display: block;
+}
+
+/* =========================
+   CONTROLS BAR BELOW VIDEO
+========================= */
+
+/* Hidden until the form is submitted and the video unlocks */
+.video:not(.unlocked) .video-controls {
+    display: none;
+}
+
+/* Video stops above the bar so the bar never covers it */
+.video.unlocked video {
+    bottom: 63px;
+    height: calc(100% - 63px);
+}
+
+.video-speed {
+    width: auto;
+    padding: 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .video.unlocked video {
+        bottom: 59px;
+        height: calc(100% - 59px);
+    }
+}
+
+.video-trim-video-control-button-logo-box {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    margin-left: 4px;
+}
+
+.video-trim-video-control-button-logo-box span,
+.video-trim-video-control-button-logo-box a {
+    display: flex;
+    align-items: center;
+}
+
+.video-trim-video-control-button-logo-box{
+     display: block;
+    height: 20px;      /* logo size: change this one number */
+    width: auto;
+    max-width: none;  
+}
+
+@media (max-width: 640px) {
+    .video-trim-video-control-button-logo-box img {
+        height: 14px;
+    }
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* Tablets and below.
+   Your later ".video" rule overrode the earlier 16:9 media rule,
+   so it is restored here (this block comes last, so it wins). */
+@media (max-width: 1024px) {
+    .video {
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 36px; }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+
+    /* Page layout: less side space so the video isn't tiny */
+    .hero   { margin: 0 10px; padding: 0 12px 24px; }
+    .topbar { padding: 12px 14px; }
+    .logo img { width: 110px; }
+    .btn { padding: 12px 16px; }
+
+    .video { min-height: 200px; }
+
+    .wrap { padding: 30px 16px 60px; gap: 24px; }
+    .card { padding: 20px 16px; }
+    .card h2 { font-size: 24px; line-height: 1.3; padding-bottom: 24px; }
+
+    .avatar { flex-basis: 64px; width: 64px; height: 64px; }
+    .presenter h3 { font-size: 18px; }
+
+    footer { padding: 30px 16px 24px; }
+
+    /* Controls bar: fit everything in one row */
+    .video-controls-row { gap: 4px; }
+    .video-control-btn svg { width: 20px; height: 20px; }
+    .video-speed { padding: 0 4px; font-size: 12px; }
+    .video-fullscreen { font-size: 18px; }
+    .video-time { font-size: 11px; }
+    .video-volume { gap: 0; }
+    .video-volume input { display: none; }   /* phones use hardware volume */
+    .video-trim-video-control-button-logo-box img { height: 14px !important; }
+
+    /* Bigger tap area for the thin progress bar */
+    .video-progress { position: relative; }
+    .video-progress::before {
+        content: "";
+        position: absolute;
+        left: 0; right: 0;
+        top: -12px; bottom: -12px;
+    }
+}
+
+/* Small phones: hide the BigMarker logo to make room */
+@media (max-width: 480px) {
+    .video-trim-video-control-button-logo-box { display: none; }
+}
+
+@media (max-width: 380px) {
+    h1 { font-size: 28px; }
+    .logo img { width: 100px; }
+}
+
+/* Short landscape phones: video never taller than the screen */
+@media (max-height: 500px) and (orientation: landscape) {
+    .video { max-height: 88vh; }
+}
+
+/* =========================
+   SURVEY QUESTIONS
+========================= */
+
+.question-field {
+    margin: 0 0 28px;
+}
+
+.question-field.invalid .question-options {
+    border-left: 3px solid #d93025;
+    padding-left: 12px;
+}
+
+.question-title {
+    display: block;
+    font-size: 16px;
+    line-height: 1.45;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 14px;
+}
+
+.question-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.question-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.45;
+    font-weight: 400;
+    color: #333;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+}
+
+.question-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    margin: 2px 0 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.question-error {
+    display: none;
+    color: #d93025;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.question-field.invalid .question-error {
+    display: block;
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="hero-inner">
+  <div class="topbar">
+  <a class="logo" href="" aria-label="Exterro">
+  <img src="https://d5ln38p3754yc.cloudfront.net/template_image/832a1eba0f4d68b8ece4b0ef85c6190c1144e375/original/1712819642-ddc472261572b749.svg?1712819642" alt="Exterro">
+</a>
+  <button
+    type="button"
+    class="btn"
+    id="logoutButton"
+>
+    LOG OUT
+</button>
+  </div>
+<div class="video" id="video">
+
+    <!-- =========================
+         BEFORE REGISTRATION
+    ========================== -->
+
+    <div class="video-lock" id="videoLock">
+
+        <button
+            class="play"
+            type="button"
+            id="lockedPlay"
+            aria-label="Register to watch"
+        >
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 3l16 9-16 9z"/>
+            </svg>
+
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         ACTUAL VIDEO
+    ========================== -->
+
+    <video
+        id="webinarVideo"
+        playsinline
+        preload="metadata"
+         disablePictureInPicture
+    disableRemotePlayback
+    >
+
+        <source
+            src="https://bigmarker-production.s3.amazonaws.com/o6p47ERwTi6Wjo3xO6QD/674c0d7f-276f-448c-bc8d-b5368f9520f3.mp4"
+            type="video/mp4"
+        >
+
+        Your browser does not support HTML5 video.
+
+    </video>
+
+
+    <!-- =========================
+         CUSTOM VIDEO CONTROLS
+    ========================== -->
+
+    <div
+        class="video-controls"
+        id="videoControls"
+        
+    >
+
+        <!-- Progress -->
+        <div
+            class="video-progress"
+            id="videoProgress"
+        >
+            <div
+                class="video-progress-fill"
+                id="videoProgressFill"
+            ></div>
+        </div>
+
+
+        <!-- Controls row -->
+
+        <div class="video-controls-row">
+
+            <!-- Play / Pause -->
+
+            <button
+                type="button"
+                class="video-control-btn video-main-play"
+                id="mainPlay"
+                aria-label="Play"
+            >
+                ▶
+            </button>
+
+
+            <!-- Back 10 seconds -->
+
+          <button
+    type="button"
+    class="video-control-btn video-skip"
+    id="back10"
+    aria-label="Back 10 seconds"
+>
+    <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+    >
+        <!-- Circular arrow -->
+        <path
+            d="M6.2 8.2C7.5 6.2 9.6 5 12 5C15.9 5 19 8.1 19 12C19 15.9 15.9 19 12 19C8.1 19 5 15.9 5 12"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+        />
+
+        <!-- Arrow head pointing LEFT -->
+        <path
+            d="M5 5V9H9"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
+
+        <!-- 10 -->
+        <text
+            x="12"
+            y="14.2"
+            text-anchor="middle"
+            fill="currentColor"
+            font-family="Arial, sans-serif"
+            font-size="5.5"
+            font-weight="700"
+        >
+            10
+        </text>
+    </svg>
+</button>
+
+
+            <!-- Forward 10 seconds -->
+
+          <button
+    type="button"
+    class="video-control-btn video-skip"
+    id="forward10"
+    aria-label="Forward 10 seconds"
+>
+    <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+    >
+        <!-- Circular arrow -->
+        <path
+            d="M17.8 8.2C16.5 6.2 14.4 5 12 5C8.1 5 5 8.1 5 12C5 15.9 8.1 19 12 19C15.9 19 19 15.9 19 12"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+        />
+
+        <!-- Arrow head pointing RIGHT -->
+        <path
+            d="M19 5V9H15"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
+
+        <!-- 10 -->
+        <text
+            x="12"
+            y="14.2"
+            text-anchor="middle"
+            fill="currentColor"
+            font-family="Arial, sans-serif"
+            font-size="5.5"
+            font-weight="700"
+        >
+            10
+        </text>
+    </svg>
+</button>
+
+
+            <!-- Time -->
+
+            <span
+                class="video-time"
+                id="videoTime"
+            >
+                00:00 / 00:00
+            </span>
+
+
+            <!-- Spacer -->
+
+            <div class="video-controls-spacer"></div>
+
+
+            <!-- Volume -->
+
+            <div class="video-volume">
+
+                <button
+    type="button"
+    class="video-control-btn"
+    id="muteButton"
+    aria-label="Mute"
+>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+        xmlns="http://www.w3.org/2000/svg">
+        <path
+            d="M11 5L6 9H2V15H6L11 19V5Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
+        <path
+            d="M15.5 8.5C16.4 9.4 17 10.6 17 12C17 13.4 16.4 14.6 15.5 15.5"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+        />
+        <path
+            d="M18.5 5.5C20.2 7.2 21 9.5 21 12C21 14.5 20.2 16.8 18.5 18.5"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+        />
+    </svg>
+</button>
+                <input
+                    type="range"
+                    id="volumeControl"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                    value="1"
+                    aria-label="Volume"
+                >
+
+            </div>
+
+
+            <!-- Fullscreen -->
+
+            <!-- Playback speed -->
+<button
+    type="button"
+    class="video-control-btn video-speed"
+    id="speedButton"
+    aria-label="Playback speed"
+>
+    1x
+</button>
+
+            <button
+                type="button"
+                class="video-control-btn video-fullscreen"
+                id="fullscreenButton"
+                aria-label="Fullscreen"
+            >
+                ⛶
+            </button>
+
+
+<div class="video-trim-video-control-button-logo-box">
+    <a href="https://www.bigmarker.com" target="_blank" rel="noopener">
+        <img src="Images/logo-new.png" alt="BigMarker"
+             style="height:20px; width:auto; max-width:none; display:block;">
+    </a>
+</div>
+        </div>
+
+    </div>
+
+</div>
+ </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <p class="kicker">On Demand Webinar</p>
+    <h1>See Exterro ARMOURop in Action: Days of Evidence Screening Reduced to Hours</h1>
+
+    <div class="about">
+      <h2>About this Webinar</h2>
+      <p>Digital evidence can contain thousands of images, videos, messages, artifacts, and other items requiring review. The challenge is reaching potentially relevant material without consuming days or weeks of examiner time.</p>
+      <p>In this live demonstration, Dan Gugliotta will show how ARMOURop helps investigators screen large evidence sets using AI-powered media analysis, known-hash comparison, transcription, facial detection, communications review, protected-content detection, and artifact analysis.</p>
+      <p>Attendees will see how ARMOURop can help investigators:</p>
+      <ul>
+        <li>- Start with what the case needs to establish and coordinate the appropriate forensic workflow.</li>
+        <li>- Surface, connect, and organize relevant findings across multiple evidence sources.</li>
+        <li>- Reduce repetitive effort while maintaining examiner oversight, chain of custody, and control of the evidence.</li>
+      </ul>
+      <p>Join us to see ARMOURop in action and learn how your team can reach relevant findings faster, make better use of limited investigative resources, and close more cases.</p>
+    </div>
+
+    <div class="presenters">
+      <h2>Presenters</h2>
+
+     <div class="presenter">
+    <div class="avatar">
+        <img src="Images/e.jpg" alt="Exterro Marketing">
+    </div>
+    <div>
+        <h3>Exterro Marketing</h3>
+    </div>
+</div>
+
+      <div class="presenter">
+       <div class="presenter">
+    <div class="avatar">
+        <img src="Images/Daniel-Gugliotta.jpg" alt="Daniel Gugliotta">
+    </div>
+
+    <div>
+        <h3>Daniel Gugliotta</h3>
+        <p>Solutions Engineer, Digital Forensics - Exterro</p>
+    </div>
+</div></div>
+
+      <div class="presenter">
+       <div class="presenter">
+    <div class="avatar">
+        <img src="Images/Robert-Bond.jpg" alt="Robert Bond">
+    </div>
+
+    <div>
+        <h3>Robert Bond</h3>
+        <p>Product Marketing Manager, DFIR - Exterro</p>
+    </div>
+</div>
+ </div>
+
+      <div class="presenter">
+        <div class="presenter">
+  <div class="avatar">
+    <img src="Images/Naveen-Mithran.jpg" alt="Naveen Mithran">
+  </div>
+  <div>
+    <h3>Naveen Mithran</h3>
+    <p>Associate Product Manager, Exterro</p>
+  </div>
+</div> </div>
+    </div>
+  </section>
+
+  <aside class="card" id="regCard">
+  
+
+    <form id="regForm" novalidate>
+
+          <h2>Reserve Your Spot</h2>
+      <div class="field">
+        <label for="first">First Name*</label>
+        <input id="first" name="first" type="text" autocomplete="given-name" required>
+        <div class="err">Enter your first name.</div>
+      </div>
+      <div class="field">
+        <label for="last">Last Name*</label>
+        <input id="last" name="last" type="text" autocomplete="family-name" required>
+        <div class="err">Enter your last name.</div>
+      </div>
+      <div class="field">
+        <label for="email">Your Email*</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <div class="err">Enter a valid email address.</div>
+      </div>
+      <div class="field">
+        <label for="company">Company*</label>
+        <input id="company" name="company" type="text" autocomplete="organization" required>
+        <div class="err">Enter your company name.</div>
+      </div>
+      <div class="field">
+        <label for="title">Title*</label>
+        <input id="title" name="title" type="text" autocomplete="organization-title" required>
+        <div class="err">Enter your job title.</div>
+      </div>
+      <div class="field">
+        <label for="country">Country *</label>
+        <select id="country" name="country" required>
+          <option value="">Please select a location</option>
+        </select>
+        <div class="err">Select your country.</div>
+      </div>
+
+      <!-- <div class="captcha-wrap" id="captchaWrap">
+        <div class="captcha">
+          <label><input type="checkbox" id="robot"> I'm not a robot</label>
+          <small>reCAPTCHA</small>
+        </div>
+        <div class="err" style="display:none" id="captchaErr">Confirm you're not a robot.</div>
+      </div> -->
+
+
+      <!-- =========================
+     QUESTION 1
+========================= -->
+
+<div class="question-field" id="question1Field">
+
+    <div class="question-title">
+        1. Where does your investigation team experience the biggest operational bottleneck today?*
+    </div>
+
+    <div class="question-options">
+
+        <label class="question-option">
+            <input
+                type="radio"
+                name="bottleneck"
+                value="Processing large evidence volumes at scale"
+                required
+            >
+            <span>Processing large evidence volumes at scale</span>
+        </label>
+
+        <label class="question-option">
+            <input
+                type="radio"
+                name="bottleneck"
+                value="Filtering out noise and isolating relevant data across complex databases or mobile sources"
+                required
+                >
+            <span>Filtering out noise and isolating relevant data across complex databases or mobile sources</span>
+        </label>
+
+        <label class="question-option">
+            <input
+                type="radio"
+                name="bottleneck"
+                value="Acquiring data from remote endpoints, Mac, or Linux systems"
+                required
+            >
+            <span>Acquiring data from remote endpoints, Mac, or Linux systems</span>
+        </label>
+
+        <label class="question-option">
+            <input
+                type="radio"
+                name="bottleneck"
+                value="Collaborating across distributed teams using disconnected investigation tools"
+                required
+            >
+            <span>Collaborating across distributed teams using disconnected investigation tools</span>
+        </label>
+
+    </div>
+
+    <div class="question-error">
+        Please select an answer.
+    </div>
+
+</div>
+
+
+<!-- =========================
+     QUESTION 2
+========================= -->
+
+<div class="question-field" id="question2Field">
+
+    <div class="question-title">
+        2. What is your team’s current posture regarding Artificial Intelligence in digital forensics and eDiscovery?*
+    </div>
+
+    <div class="question-options">
+
+        <label class="question-option">
+            <input
+                type="radio"
+                name="aiPosture"
+                value="Actively seeking AI to automate repetitive review and parsing tasks"
+                required
+            >
+            <span>Actively seeking AI to automate repetitive review and parsing tasks</span>
+        </label>
+
+        <label class="question-option">
+            <input
+                type="radio"
+                name="aiPosture"
+                value="Hesitant due to concerns about defensibility or overhyped industry terms"
+                required
+            >
+            <span>Hesitant due to concerns about defensibility or overhyped industry terms</span>
+        </label>
+
+        <label class="question-option">
+            <input
+                type="radio"
+                name="aiPosture"
+                value="Interested specifically in targeted AI applications"
+                required
+            >
+            <span>Interested specifically in targeted AI applications (e.g., automated SQLite parsing or remote endpoint assistance)</span>
+        </label>
+
+        <label class="question-option">
+            <input
+                type="radio"
+                name="aiPosture"
+                value="No current plans to adopt AI in investigative workflows"
+                required
+            >
+            <span>No current plans to adopt AI in investigative workflows</span>
+        </label>
+
+    </div>
+
+    <div class="question-error">
+        Please select an answer.
+    </div>
+
+</div>
+      <button class="btn" type="submit" id="topRegister">Register</button>
+    </form>
+
+   <div class="success" role="status">
+  <div class="success-tick">✓</div>
+  <h3>You're registered</h3>
+</div>
+  </aside>
+</main>
+
+<footer>
+  <div>© 2024 Exterro. All rights reserved.</div>
+<div class="powered">
+    <img 
+        src="https://d5spd9ylw8dyc.cloudfront.net/assets/conference_icons/powered-by-bigmarker-light-bce41a778740a1c9feed4a170134f93b.svg" 
+        alt="Powered by BigMarker"
+    >
+</div>
+</footer>
+
+<script>
+    // =========================
+    // Country list
+    // =========================
+
+ const countries = [
+    "Afghanistan",
+    "Albania",
+    "Algeria",
+    "American Samoa",
+    "Andorra",
+    "Angola",
+    "Anguilla",
+    "Antarctica",
+    "Antigua and Barbuda",
+    "Argentina",
+    "Armenia",
+    "Aruba",
+    "Australia",
+    "Austria",
+    "Azerbaijan",
+    "Bahamas",
+    "Bahrain",
+    "Bangladesh",
+    "Barbados",
+    "Belarus",
+    "Belgium",
+    "Belize",
+    "Benin",
+    "Bermuda",
+    "Bhutan",
+    "Bolivia, Plurinational State of",
+    "Bonaire, Sint Eustatius and Saba",
+    "Bosnia and Herzegovina",
+    "Botswana",
+    "Bouvet Island",
+    "Brazil",
+    "British Indian Ocean Territory",
+    "Brunei Darussalam",
+    "Bulgaria",
+    "Burkina Faso",
+    "Burundi",
+    "Cabo Verde",
+    "Cambodia",
+    "Cameroon",
+    "Canada",
+    "Cayman Islands",
+    "Central African Republic",
+    "Chad",
+    "Chile",
+    "China",
+    "Christmas Island",
+    "Cocos (Keeling) Islands",
+    "Colombia",
+    "Comoros",
+    "Congo",
+    "Congo, The Democratic Republic of the",
+    "Cook Islands",
+    "Costa Rica",
+    "Croatia",
+    "Cuba",
+    "Curaçao",
+    "Cyprus",
+    "Czechia",
+    "Côte d'Ivoire",
+    "Denmark",
+    "Djibouti",
+    "Dominica",
+    "Dominican Republic",
+    "Ecuador",
+    "Egypt",
+    "El Salvador",
+    "Equatorial Guinea",
+    "Eritrea",
+    "Estonia",
+    "Eswatini",
+    "Ethiopia",
+    "Falkland Islands (Malvinas)",
+    "Faroe Islands",
+    "Fiji",
+    "Finland",
+    "France",
+    "French Guiana",
+    "French Polynesia",
+    "French Southern Territories",
+    "Gabon",
+    "Gambia",
+    "Georgia",
+    "Germany",
+    "Ghana",
+    "Gibraltar",
+    "Greece",
+    "Greenland",
+    "Grenada",
+    "Guadeloupe",
+    "Guam",
+    "Guatemala",
+    "Guernsey",
+    "Guinea",
+    "Guinea-Bissau",
+    "Guyana",
+    "Haiti",
+    "Heard Island and McDonald Islands",
+    "Holy See (Vatican City State)",
+    "Honduras",
+    "Hong Kong",
+    "Hungary",
+    "Iceland",
+    "India",
+    "Indonesia",
+    "Iran, Islamic Republic of",
+    "Iraq",
+    "Ireland",
+    "Isle of Man",
+    "Israel",
+    "Italy",
+    "Jamaica",
+    "Japan",
+    "Jersey",
+    "Jordan",
+    "Kazakhstan",
+    "Kenya",
+    "Kiribati",
+    "Korea, Democratic People's Republic of",
+    "Korea, Republic of",
+    "Kosovo",
+    "Kuwait",
+    "Kyrgyzstan",
+    "Lao People's Democratic Republic",
+    "Latvia",
+    "Lebanon",
+    "Lesotho",
+    "Liberia",
+    "Libya",
+    "Liechtenstein",
+    "Lithuania",
+    "Luxembourg",
+    "Macao",
+    "Madagascar",
+    "Malawi",
+    "Malaysia",
+    "Maldives",
+    "Mali",
+    "Malta",
+    "Marshall Islands",
+    "Martinique",
+    "Mauritania",
+    "Mauritius",
+    "Mayotte",
+    "Mexico",
+    "Micronesia, Federated States of",
+    "Moldova, Republic of",
+    "Monaco",
+    "Mongolia",
+    "Montenegro",
+    "Montserrat",
+    "Morocco",
+    "Mozambique",
+    "Myanmar",
+    "Namibia",
+    "Nauru",
+    "Nepal",
+    "Netherlands",
+    "New Caledonia",
+    "New Zealand",
+    "Nicaragua",
+    "Niger",
+    "Nigeria",
+    "Niue",
+    "Norfolk Island",
+    "North Macedonia",
+    "Northern Mariana Islands",
+    "Norway",
+    "Oman",
+    "Pakistan",
+    "Palau",
+    "Palestine, State of",
+    "Panama",
+    "Papua New Guinea",
+    "Paraguay",
+    "Peru",
+    "Philippines",
+    "Pitcairn",
+    "Poland",
+    "Portugal",
+    "Puerto Rico",
+    "Qatar",
+    "Romania",
+    "Russia",
+    "Rwanda",
+    "Réunion",
+    "Saint Barthélemy",
+    "Saint Helena, Ascension and Tristan da Cunha",
+    "Saint Kitts and Nevis",
+    "Saint Lucia",
+    "Saint Martin (French part)",
+    "Saint Pierre and Miquelon",
+    "Saint Vincent and the Grenadines",
+    "Samoa",
+    "San Marino",
+    "Sao Tome and Principe",
+    "Saudi Arabia",
+    "Senegal",
+    "Serbia",
+    "Seychelles",
+    "Sierra Leone",
+    "Singapore",
+    "Sint Maarten (Dutch part)",
+    "Slovakia",
+    "Slovenia",
+    "Solomon Islands",
+    "Somalia",
+    "South Africa",
+    "South Georgia and the South Sandwich Islands",
+    "South Sudan",
+    "Spain",
+    "Sri Lanka",
+    "Sudan",
+    "Suriname",
+    "Svalbard and Jan Mayen",
+    "Sweden",
+    "Switzerland",
+    "Syrian Arab Republic",
+    "Taiwan",
+    "Tajikistan",
+    "Tanzania, United Republic of",
+    "Thailand",
+    "Timor-Leste",
+    "Togo",
+    "Tokelau",
+    "Tonga",
+    "Trinidad and Tobago",
+    "Tunisia",
+    "Turkmenistan",
+    "Turks and Caicos Islands",
+    "Tuvalu",
+    "Türkiye",
+    "Uganda",
+    "Ukraine",
+    "United Arab Emirates",
+    "United Kingdom",
+    "United States",
+    "United States Minor Outlying Islands",
+    "Uruguay",
+    "Uzbekistan",
+    "Vanuatu",
+    "Venezuela, Bolivarian Republic of",
+    "Vietnam",
+    "Virgin Islands, British",
+    "Virgin Islands, U.S.",
+    "Wallis and Futuna",
+    "Western Sahara",
+    "Yemen",
+    "Zambia",
+    "Zimbabwe",
+    "Åland Islands"
+];
+
+    const select = document.getElementById("country");
+
+    countries.forEach(country => {
+        select.add(new Option(country, country));
+    });
+
+
+    // =========================
+    // Elements
+    // =========================
+
+    const regCard = document.getElementById("regCard");
+    const form = document.getElementById("regForm");
+    const video = document.getElementById("webinarVideo");
+    const videoContainer = document.getElementById("video");
+    const lockedPlay = document.getElementById("lockedPlay");
+
+
+    // =========================
+    // Top Register button
+    // =========================
+
+    document.querySelector('.topbar .btn').addEventListener('click', function(e) {
+
+        e.preventDefault();
+
+        regCard.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        setTimeout(() => {
+            document.getElementById("first").focus({
+                preventScroll: true
+            });
+        }, 500);
+
+    });
+
+
+    // =========================
+    // Locked video play button
+    // =========================
+    // Before registration:
+    // clicking the blue button moves to the form.
+    // It does NOT play the video.
+
+    lockedPlay.addEventListener("click", function() {
+
+        regCard.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        setTimeout(() => {
+
+            document.getElementById("first").focus({
+                preventScroll: true
+            });
+
+        }, 500);
+
+    });
+
+
+    // =========================
+    // Email validation
+    // =========================
+
+    const emailOk = value => {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    };
+
+
+    // =========================
+    // Field validation
+    // =========================
+
+    function check(field) {
+
+        const element = field.querySelector("input, select");
+
+        const value = element.value.trim();
+
+        let valid;
+
+        if (element.type === "email") {
+            valid = emailOk(value);
+        } else {
+            valid = value !== "";
+        }
+
+        field.classList.toggle("invalid", !valid);
+
+        return valid;
+    }
+
+
+    // =========================
+    // Validate while typing
+    // =========================
+
+    form.querySelectorAll(".field").forEach(field => {
+
+        const element = field.querySelector("input, select");
+
+        element.addEventListener("blur", () => {
+            check(field);
+        });
+
+        element.addEventListener("input", () => {
+
+            if (field.classList.contains("invalid")) {
+                check(field);
+            }
+
+        });
+
+        element.addEventListener("change", () => {
+
+            if (field.classList.contains("invalid")) {
+                check(field);
+            }
+
+        });
+
+    });
+
+
+    // =========================
+    // FORM SUBMIT
+    // =========================
+
+    // =========================
+// FORM SUBMIT
+// =========================
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    // =========================
+    // Validate normal fields
+    // =========================
+    form.querySelectorAll(".field").forEach(field => {
+        if (!check(field)) {
+            valid = false;
+        }
+    });
+
+    // =========================
+    // Validate Question 1
+    // =========================
+    const question1 = form.querySelector(
+        'input[name="bottleneck"]:checked'
+    );
+
+    const question1Field = document.getElementById("question1Field");
+
+    if (!question1) {
+        question1Field.classList.add("invalid");
+        valid = false;
+    } else {
+        question1Field.classList.remove("invalid");
+    }
+
+    // =========================
+    // Validate Question 2
+    // =========================
+    const question2 = form.querySelector(
+        'input[name="aiPosture"]:checked'
+    );
+
+    const question2Field = document.getElementById("question2Field");
+
+    if (!question2) {
+        question2Field.classList.add("invalid");
+        valid = false;
+    } else {
+        question2Field.classList.remove("invalid");
+    }
+
+    // =========================
+    // If form is invalid
+    // =========================
+    if (!valid) {
+
+        // First normal field with error
+        const firstBadField = form.querySelector(
+            ".field.invalid input, .field.invalid select"
+        );
+
+        if (firstBadField) {
+            firstBadField.focus();
+            return;
+        }
+
+        // Question 1 error
+        if (question1Field.classList.contains("invalid")) {
+            const firstQuestion1Radio = question1Field.querySelector(
+                'input[type="radio"]'
+            );
+
+            firstQuestion1Radio.focus();
+            return;
+        }
+
+        // Question 2 error
+        if (question2Field.classList.contains("invalid")) {
+            const firstQuestion2Radio = question2Field.querySelector(
+                'input[type="radio"]'
+            );
+
+            firstQuestion2Radio.focus();
+            return;
+        }
+
+        return;
+    }
+
+    // =========================
+    // FORM SUCCESS
+    // =========================
+    regCard.classList.add("done");
+
+    // =========================
+    // UNLOCK VIDEO
+    // =========================
+    videoContainer.classList.add("unlocked");
+
+    // =========================
+    // Scroll back to video
+    // =========================
+    setTimeout(() => {
+        videoContainer.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, 300);
+
+    // =========================
+    // Play video
+    // =========================
+    setTimeout(() => {
+        video.play().catch(error => {
+            console.log("Video could not autoplay:", error);
+        });
+    }, 800);
+});
+
+    // =========================
+// VIDEO CONTROLS (bar below video)
+// =========================
+
+const mainPlay = document.getElementById("mainPlay");
+const back10 = document.getElementById("back10");
+const forward10 = document.getElementById("forward10");
+const videoTime = document.getElementById("videoTime");
+const progress = document.getElementById("videoProgress");
+const progressFill = document.getElementById("videoProgressFill");
+const muteButton = document.getElementById("muteButton");
+const volumeControl = document.getElementById("volumeControl");
+const speedButton = document.getElementById("speedButton");
+const fullscreenButton = document.getElementById("fullscreenButton");
+
+function fmt(sec) {
+    if (!isFinite(sec)) sec = 0;
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = Math.floor(sec % 60);
+    const mm = String(m).padStart(2, "0");
+    const ss = String(s).padStart(2, "0");
+    return h > 0 ? h + ":" + mm + ":" + ss : mm + ":" + ss;
+}
+
+function updateTime() {
+    videoTime.textContent = fmt(video.currentTime) + " / " + fmt(video.duration);
+    const pct = video.duration ? (video.currentTime / video.duration) * 100 : 0;
+    progressFill.style.width = pct + "%";
+}
+
+function togglePlay() {
+    if (video.paused) {
+        video.play();
+    } else {
+        video.pause();
+    }
+}
+
+mainPlay.addEventListener("click", togglePlay);
+video.addEventListener("click", togglePlay);
+
+video.addEventListener("play", () => {
+    mainPlay.textContent = "⏸";
+    mainPlay.setAttribute("aria-label", "Pause");
+});
+video.addEventListener("pause", () => {
+    mainPlay.textContent = "▶";
+    mainPlay.setAttribute("aria-label", "Play");
+});
+
+video.addEventListener("loadedmetadata", updateTime);
+video.addEventListener("timeupdate", updateTime);
+
+back10.addEventListener("click", () => {
+    video.currentTime = Math.max(0, video.currentTime - 10);
+});
+forward10.addEventListener("click", () => {
+    video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+});
+
+// Click the progress bar to seek
+progress.addEventListener("click", e => {
+    const rect = progress.getBoundingClientRect();
+    video.currentTime = ((e.clientX - rect.left) / rect.width) * video.duration;
+});
+
+// Volume
+volumeControl.addEventListener("input", () => {
+    video.volume = volumeControl.value;
+    video.muted = video.volume === 0;
+});
+video.addEventListener("volumechange", () => {
+    if (video.muted || video.volume === 0) {
+        muteButton.innerHTML = `
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M11 5L6 9H2V15H6L11 19V5Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+                <path
+                    d="M18 9L22 15"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                />
+                <path
+                    d="M22 9L18 15"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                />
+            </svg>
+        `;
+        muteButton.setAttribute("aria-label", "Unmute");
+    } else {
+        muteButton.innerHTML = `
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M11 5L6 9H2V15H6L11 19V5Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+                <path
+                    d="M15.5 8.5C16.4 9.4 17 10.6 17 12C17 13.4 16.4 14.6 15.5 15.5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                />
+                <path
+                    d="M18.5 5.5C20.2 7.2 21 9.5 21 12C21 14.5 20.2 16.8 18.5 18.5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                />
+            </svg>
+        `;
+        muteButton.setAttribute("aria-label", "Mute");
+    }
+});
+muteButton.addEventListener("click", () => {
+    video.muted = !video.muted;
+});
+
+// Playback speed
+const speeds = [1, 1.25, 1.5, 2, 0.75];
+let speedIndex = 0;
+speedButton.addEventListener("click", () => {
+    speedIndex = (speedIndex + 1) % speeds.length;
+    video.playbackRate = speeds[speedIndex];
+    speedButton.textContent = speeds[speedIndex] + "x";
+});
+
+// Fullscreen (whole player, so the bar stays visible)
+fullscreenButton.addEventListener("click", () => {
+    if (document.fullscreenElement) {
+        document.exitFullscreen();
+    } else {
+        videoContainer.requestFullscreen();
+    }
+});
+
+document.getElementById("logoutButton").addEventListener("click", function () {
+    // Refresh the page and open the registration form
+    window.location.href = window.location.pathname + "#regCard";
+    window.location.reload();
+});
+
+document.getElementById("logoutButton").addEventListener("click", function () {
+    window.location.href = window.location.pathname + "#regCard";
+});
+</script>
+</body>
+</html>
